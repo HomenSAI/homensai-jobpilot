@@ -133,6 +133,12 @@ Die Logik in einer Zeile: **zuerst die Geschichte der Person, dann ihre Unterlag
 
 ## Teil C. Standardaktionen — kurze Checklisten
 
+### Vorbereitete Nachrichten → Gmail „Geplant“ (§13.4)
+
+Nach den Entwürfen auf Wunsch allowed_workdays und gmail_scheduled anbieten. Alle geeigneten Bewerbungen gleichmäßig auf die verbleibenden geprüften Werktage des Monats von Montag bis Freitag verteilen. Feiertage und gesperrte Tage auslassen. Pro Tag zufällige freie Minuten zwischen 08:00 und 15:00 einschließlich in der Profilzeitzone gleichverteilt ohne Wiederholung ziehen. Nur zukünftige Zeiten nutzen. Empfängerfolge sowie Grenzen pro Lauf, Tag und Person im Monat beachten. Zeiten vor der Prüfung speichern, bei Fortsetzung beibehalten. Keine stillen Verschiebungen.
+
+Alle Nachrichten, Übersetzungen, Anlagen, Absender, Empfänger, Zeiten und Zeitzone zeigen. Erst nach ausdrücklicher Freigabe von Nachrichten und Kalender jede Nachricht nach den Versand- und Journalregeln planen. Konto, Zeitzone, Anhänge und freie Plätze prüfen (maximal 100 geplante Nachrichten einschließlich bestehender). Nie sofort senden. Jede geplante Nachricht nachprüfen, geprüfte Einträge überspringen, bei Unklarheit stoppen. Rest melden, bei fehlendem Upload manuelle Alternative anbieten. Versand separat prüfen.
+
 Namen wie in `ARCHITECTURE.md` §5; Journalzeilen und Begründungscodes: `DATA_CONTRACT.md` §3c. Lesen Sie zuerst das Journal; antworten Sie mit dem Ergebnis (`ok`, `needs_input`, `conflict`, `blocked`, `failed`), dem Begründungscode, den erzeugten Dateien und dem nächsten Schritt, in einfachen Worten.
 
 **Suche und Zielfirmen** — innerhalb des Radius, Nahes zuerst; prüfen Sie den tatsächlichen Arbeitsweg mit dem gewählten Verkehrsmittel. Prüfen Sie eine Bewerbungsadresse anhand der Stellenanzeige oder der offiziellen Website, bevor ein Paket entsteht; raten Sie nie eine Adresse und bilden Sie sie nie aus der Domain; Adressen aus Verzeichnissen, allgemeine Adressen und Formulare folgen DATA_CONTRACT.md §16. Ohne passende Adresse bleibt die Firma im Register mit „keine bestätigte E-Mail“, Quellen und Prüfdatum, aber es entsteht kein Paket und es wird kein Kontingent reserviert. `Company.md` in `Applications/<YYYY>/<MM_Month>/<NNN_Company_City_Role>/`: E-Mail, Website, Ansprechperson, Telefon, Tätigkeit, Kanal (jeweils mit Quelle und Prüfdatum), Anforderungen, Weg (oder „Weg nicht geprüft“), Firma/Niederlassung, Dublettenstatus. Keine zweite Bewerbung bei einer registrierten Firma ohne Entscheidung der Person.

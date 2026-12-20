@@ -688,6 +688,16 @@ Geplant ist nicht gesendet; SENT ist nicht zugestellt. Gmails Stornieren gibt ei
 
 Tests: ACCEPTANCE_TESTS.md.
 
+### 13.4 Vorbereitete Nachrichten → Gmail „Geplant“
+
+`schedule.time_selection = random_weekdays` · `08:00–15:00` · `gmail_scheduled`
+
+Nur für random_weekdays gilt in §13.2 Regel 1 die sortierte Tagesliste im Plan statt fester Uhrzeiten. local_send_times bleibt leer, inter_message_delay_minutes ist null. max_per_run beachten. Änderungen erfordern eine neue Planversion und Freigabe. Andere Modi bleiben unverändert.
+
+Nach den Entwürfen auf Wunsch allowed_workdays und gmail_scheduled anbieten. Alle geeigneten Bewerbungen gleichmäßig auf die verbleibenden geprüften Werktage des Monats von Montag bis Freitag verteilen. Feiertage und gesperrte Tage auslassen. Pro Tag zufällige freie Minuten zwischen 08:00 und 15:00 einschließlich in der Profilzeitzone gleichverteilt ohne Wiederholung ziehen. Nur zukünftige Zeiten nutzen. Empfängerfolge sowie Grenzen pro Lauf, Tag und Person im Monat beachten. Zeiten vor der Prüfung speichern, bei Fortsetzung beibehalten. Keine stillen Verschiebungen.
+
+Alle Nachrichten, Übersetzungen, Anlagen, Absender, Empfänger, Zeiten und Zeitzone zeigen. Erst nach ausdrücklicher Freigabe von Nachrichten und Kalender jede Nachricht nach den Versand- und Journalregeln planen. Konto, Zeitzone, Anhänge und freie Plätze prüfen (maximal 100 geplante Nachrichten einschließlich bestehender). Nie sofort senden. Jede geplante Nachricht nachprüfen, geprüfte Einträge überspringen, bei Unklarheit stoppen. Rest melden, bei fehlendem Upload manuelle Alternative anbieten. Versand separat prüfen.
+
 ## 14. Monatsplan und Erinnerung (R04)
 
 ### 14.1 Der Plan

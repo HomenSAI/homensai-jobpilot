@@ -44,6 +44,20 @@ const {pathToFileURL}=require('node:url'), assert=require('node:assert/strict');
   assert.equal(await p.locator('script').count(),0);
  }
  console.log('HTML editions + readiness headings OK');
+ await open('docs/ru/overview_author.html');
+ for(const width of [320,360,768,1280,1281,1366,1536,1920]){
+  await p.setViewportSize({width,height:820});
+  assert(await visible('.jp-start'));
+  assert(await p.evaluate(()=>{
+   const bar=document.querySelector('.topbar .wrap'),nav=bar.querySelector('nav');
+   return bar.scrollWidth<=bar.clientWidth+1 && nav.scrollWidth<=nav.clientWidth+1 &&
+     (!nav.clientWidth||new Set(Array.from(nav.children,e=>e.offsetTop)).size===1);
+  }),String(width));
+ }
+ await p.click('.jp-start');await p.waitForURL('**/prompts.html');
+ await open('docs/ru/prompts.html','#gmail');
+ await p.locator('#gmail pre').waitFor({state:'visible'});assert.match(await text('#gmail pre'),/08:00 до 15:00/);
+ console.log('Rocket and weekday prompt PASS');
  const dash='dashboard_template/index.html';
  for(const lang of ['ru','uk','de','en']){
   await open(dash,'?lang='+lang);assert.equal(await p.getAttribute('html','lang'),lang);

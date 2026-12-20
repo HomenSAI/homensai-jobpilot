@@ -6,6 +6,20 @@
 
 Правила: `MAJOR.MINOR.PATCH`. MAJOR меняется, когда формат данных или правила изменились так, что старые данные не подходят. MINOR — новая функция или новая часть документации. PATCH — исправление или правка формулировок без новых возможностей. Каждое изменение в `main` добавляет строку сюда; номер повышается при выпуске. Каждый выпуск получает git-тег `vX.Y.Z`. **Правило языков (с версии 1.22.0, для всех репозиториев HomenS.AI):** каждая запись пишется сначала по-английски, а прямо под ней — тот же текст по-русски (блок `**English.**`, затем блок `**Русский.**`, у каждого свой список). Описание релиза на GitHub берётся из этого раздела, поэтому каждый релиз читается сначала по-английски, ниже по-русски. Одна и та же двуязычная запись есть в `CHANGELOG.md` и `docs/ru/CHANGELOG.md`. Записи до 1.22.0 остаются как были.
 
+## 1.26.0 — 20 December 2026
+
+**English.**
+
+- The header keeps navigation on one line and switches to a compact menu on smaller screens. The yellow rocket opens the Russian prompt guide.
+- A new optional Gmail Scheduled workflow prepares a batch for approved weekdays. Random local times from 08:00 through 15:00 are saved before approval and reused on resume. The agent must verify each scheduled message.
+- Tested offline in Edge and with synthetic schedules. Live Gmail scheduling requires a capable agent and was not tested.
+
+**Русский.**
+
+- В шапке появилась жёлтая кнопка с ракетой [«Первый запуск»](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html). На широком экране все пункты меню помещаются в одну строку.
+- [Подготовленные письма → Gmail](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html#gmail). Агент предлагает рабочие дни и случайное время с 08:00 до 15:00. После утверждения партии и календаря он ставит письма в «Запланированные» и сверяет каждую запись. При продолжении время сохраняется.
+- Проверены интерфейс в Edge и модель расписания на тестовых данных. Реальная постановка в Gmail требует доступа к планированию и вложениям. Её не проверяли.
+
 ## 1.25.0 — 20 December 2026
 
 **English.**

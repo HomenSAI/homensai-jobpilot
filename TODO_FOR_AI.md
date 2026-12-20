@@ -129,6 +129,12 @@ The logic in one line: **the person's story first, then their documents, then th
 
 ## Part C. Standard actions — short checklists
 
+### Prepared messages → Gmail Scheduled (§13.4)
+
+Offer this stage after local drafts. Only on request, use allowed_workdays and gmail_scheduled. Spread all eligible application packages evenly across remaining verified Monday–Friday workdays of the selected month, excluding holidays and blocked dates. Draw unique future minutes uniformly without replacement from 08:00 through 15:00 inclusive in the profile time zone. Respect existing slots, recipient order, daily, run and shared monthly limits. Save the exact slots before review. Reuse them on resume. Never roll over excess or missed items silently.
+
+Show all messages, translations, attachments, sender, recipients, dates and zone. Only after explicit approval of the exact set and calendar, run the existing send and journal checks per item. Verify capacity (100 Scheduled per account including existing items), attachment support, account and time zone. Schedule the approved batch in advance, never Send now. Read back every entry. Skip verified entries, stop on uncertainty, report remaining items and offer manual fallback for unsupported uploads. Reconcile SENT separately.
+
 Names as in `ARCHITECTURE.md` §5; journal lines and reason codes: `DATA_CONTRACT.md` §3c. Read the journal first; answer with the outcome (`ok`, `needs_input`, `conflict`, `blocked`, `failed`), reason code, files produced and next step, in plain words.
 
 **Search and targets** — within the radius, nearby first; check the real commute by the chosen transport. Verify an application address from the vacancy or the official site before a package; never guess one or build it from the domain; directory addresses, generic addresses and forms follow DATA_CONTRACT.md §16. Without a suitable address, keep the company in the registry with “no confirmed e-mail”, sources and check date, but make no package and reserve no quota. `Company.md` in `Applications/<YYYY>/<MM_Month>/<NNN_Company_City_Role>/`: e-mail, website, contact person, phone, activity, channel (each with source and check date), requirements, route (or “route not verified”), company/branch, duplicate state. No second application to a registered company without the person's decision.

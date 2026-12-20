@@ -686,6 +686,16 @@ Scheduled is not sent; SENT is not delivered. Gmail's cancel returns a draft; it
 
 Tests: ACCEPTANCE_TESTS.md.
 
+### 13.4 Prepared messages → Gmail Scheduled
+
+`schedule.time_selection = random_weekdays` · `08:00–15:00` · `gmail_scheduled`
+
+For random_weekdays only, §13.2 rule 1 uses the sorted per-day plan slots instead of a fixed daily list. Leave local_send_times empty and inter_message_delay_minutes null. Each run still respects max_per_run. Changing any slot requires a new plan version and approval. Other modes are unchanged.
+
+Offer this stage after local drafts. Only on request, use allowed_workdays and gmail_scheduled. Spread all eligible application packages evenly across remaining verified Monday–Friday workdays of the selected month, excluding holidays and blocked dates. Draw unique future minutes uniformly without replacement from 08:00 through 15:00 inclusive in the profile time zone. Respect existing slots, recipient order, daily, run and shared monthly limits. Save the exact slots before review. Reuse them on resume. Never roll over excess or missed items silently.
+
+Show all messages, translations, attachments, sender, recipients, dates and zone. Only after explicit approval of the exact set and calendar, run the existing send and journal checks per item. Verify capacity (100 Scheduled per account including existing items), attachment support, account and time zone. Schedule the approved batch in advance, never Send now. Read back every entry. Skip verified entries, stop on uncertainty, report remaining items and offer manual fallback for unsupported uploads. Reconcile SENT separately.
+
 ## 14. Monthly plan and reminder (R04)
 
 ### 14.1 The plan

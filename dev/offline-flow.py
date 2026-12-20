@@ -23,7 +23,7 @@ def checksum(p):
 
 if not __debug__:raise RuntimeError("Run without -O")
 prompts=re.findall(r'<pre tabindex="0">(.*?)</pre>',read("docs/ru/prompts.html"),re.S)
-assert len(prompts)==11 and all("AGENTS.md" in p and "TODO_FOR_AI.md" in p for p in prompts)
+assert len(prompts)==12 and all("AGENTS.md" in p and "TODO_FOR_AI.md" in p for p in prompts)
 script=read("TODO_FOR_AI.md")
 resume=dict(re.findall(r"^\| \x60(\w+)\x60 \| (A\d)",script,re.M))
 def next_step(f):
@@ -352,4 +352,51 @@ with TemporaryDirectory(prefix="jobpilot-fiction-") as tmp:
     except ValueError:assert len(calls)==before
     else:raise AssertionError()
     print("daily checks, mock report, quota rebuild, local archive and damaged tail")
+    # Offline model for DATA_CONTRACT §13.4. No Gmail calls.
+    import random, datetime as dt
+    from collections import Counter
+    for base in [Path("."),*(Path("docs")/l for l in ("ru","de","uk"))]:
+        contract=read(base/"DATA_CONTRACT.md")
+        assert "schedule.time_selection = random_weekdays" in contract
+        assert "08:00" in read(base/"TODO_FOR_AI.md") and "15:00" in contract
+    def slots(count,now,days,holidays,busy,daily,free,gmail_count,rng):
+        if holidays is None:return []
+        pool={}
+        for day in sorted(set(days)):
+            if day.weekday()>=5 or day in holidays or day<now.date():continue
+            occupied=busy.get(day,set())
+            minutes=[m for m in range(480,901) if m not in occupied and
+                     (day>now.date() or m>now.hour*60+now.minute)]
+            pool[day]=rng.sample(minutes,min(max(0,daily-len(occupied)),len(minutes)))
+        plan=[]
+        for _ in range(max(0,min(count,free,100-gmail_count))):
+            available=[d for d in pool if pool[d]]
+            if not available:break
+            usage=Counter(d for d,m in plan)
+            day=min(available,key=lambda d:(len(busy.get(d,set()))+usage[d],d))
+            plan.append((day,pool[day].pop()))
+        return sorted(plan)
+    days=[dt.date(2027,1,d) for d in range(1,32)]
+    now=dt.datetime(2027,1,1,10,15)
+    holidays={days[0],days[5]}
+    busy={days[3]:{480,515}}
+    for seed in range(100):
+        rng=random.Random(seed)
+        plan=slots(44,now,days,holidays,busy,3,44,0,rng)
+        assert len(set(plan))==len(plan)==44
+        assert all(d.weekday()<5 and d not in holidays and 480<=m<=900 and m not in busy.get(d,set()) for d,m in plan)
+        assert all(n+len(busy.get(d,set()))<=3 for d,n in Counter(d for d,m in plan).items())
+    assert len(slots(44,now,days,holidays,busy,3,44,98,rng))==2
+    assert not slots(44,now,days,None,busy,3,44,0,rng)
+    assert not slots(44,now,days,holidays,busy,3,0,0,rng)
+    assert slots(2,now.replace(hour=14,minute=59),days[:1],set(),{},3,44,0,rng)==[(days[0],900)]
+    saved=root/"approved-slots.json"
+    write(saved,[(str(d),m) for d,m in plan])
+    queued=set()
+    for _ in range(2):
+        restored=[tuple(slot) for slot in json.loads(read(saved))]
+        new=[slot for slot in restored if slot not in queued]
+        assert len(new)==(44 if not queued else 0)
+        queued.update(new)
+    print("Gmail weekday model: 100 x 44, capacity, cutoff, holidays, quota, restart PASS")
     print("PASS model, external calls 0")

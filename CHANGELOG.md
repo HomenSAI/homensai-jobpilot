@@ -6,6 +6,20 @@ The project version is in the file [VERSION](VERSION). The project is an AI-agen
 
 Rules: `MAJOR.MINOR.PATCH`. MAJOR changes when data formats or rules change so that old data no longer fits. MINOR is a new feature or a new part of the documentation. PATCH is a fix or a wording change without new capabilities. Every change to `main` adds a line here; the number is raised when a release is made. Each release gets a git tag `vX.Y.Z`. **Language rule (from 1.22.0, for all HomenS.AI repositories):** every entry is written in English first, and the same text in Russian directly below it (`**English.**` block, then `**Русский.**` block, each with its own bullet list). The GitHub release notes are taken from this section, so every release reads English first, Russian below. The same bilingual entry appears in `CHANGELOG.md` and `docs/ru/CHANGELOG.md`. Entries before 1.22.0 are kept as they were written.
 
+## 1.26.0 — 20 December 2026
+
+**English.**
+
+- The header keeps navigation on one line and switches to a compact menu on smaller screens. The yellow rocket opens the Russian prompt guide.
+- A new optional Gmail Scheduled workflow prepares a batch for approved weekdays. Random local times from 08:00 through 15:00 are saved before approval and reused on resume. The agent must verify each scheduled message.
+- Tested offline in Edge and with synthetic schedules. Live Gmail scheduling requires a capable agent and was not tested.
+
+**Русский.**
+
+- В шапке появилась жёлтая кнопка с ракетой [«Первый запуск»](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html). На широком экране все пункты меню помещаются в одну строку.
+- [Подготовленные письма → Gmail](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html#gmail). Агент предлагает рабочие дни и случайное время с 08:00 до 15:00. После утверждения партии и календаря он ставит письма в «Запланированные» и сверяет каждую запись. При продолжении время сохраняется.
+- Проверены интерфейс в Edge и модель расписания на тестовых данных. Реальная постановка в Gmail требует доступа к планированию и вложениям. Её не проверяли.
+
 ## 1.25.0 — 20 December 2026
 
 **English.**
