@@ -1,6 +1,10 @@
 # HomenS.AI JobPilot
 
+**[Открыть промпты в браузере](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html)** · [Локальная версия](docs/ru/prompts.html) — откройте страницу из распакованной папки проекта.
+
 [English](README.md) | [Русский](docs/ru/README.md) | [Deutsch](docs/de/README.md) | [Українська](docs/uk/README.md)
+
+**На русском** · JobPilot помогает искать вакансии в заданном радиусе, сравнивать требования работодателей, адаптировать резюме и отслеживать ответы. Для работы нужен ИИ-агент. Отправка писем требует вашего разрешения. [Описание и начало работы](docs/ru/README.md) · [Руководство](docs/ru/USER_GUIDE.md)
 
 An AI agent can follow the local, prompt-based workflow to research jobs, prepare tailored application packages and track replies; user review and account permissions remain essential.
 

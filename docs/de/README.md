@@ -24,7 +24,7 @@ Englisch ist die maßgebliche Sprache und liegt im Hauptverzeichnis des Reposito
 | [overview_install.html](../../overview_install.html) | Schritt-für-Schritt-Installation (zuerst der Agent, dann das Projektarchiv, dann die Verbindung) |
 | [USER_GUIDE.md](USER_GUIDE.md) | Dieselbe Installationsanleitung als Markdown |
 | [OPERATING_REQUIREMENTS.md](OPERATING_REQUIREMENTS.md) | Monatsvorbereitung, Gmail, Archive, Berichte und Verfahren zur Bereitschaftsprüfung |
-| [dashboard_template/index.html](../../dashboard_template/index.html) | Die Statistikseite: Jahre, Monate und Tage, Sortierung nach Datum und Ergebnis. Die Daten stehen in `summary.js` daneben (hier Beispieldaten) |
+| [dashboard_template/index.html](../../dashboard_template/index.html?lang=de) | Die Statistikseite: Jahre, Monate und Tage, Sortierung nach Datum und Ergebnis. Die Daten stehen in `summary.js` daneben (hier Beispieldaten) |
 | [dashboard_template/readiness.html](../../dashboard_template/readiness.html) | Statische Vorlage für die vom Agenten gepflegte Bereitschaftsseite der Einrichtung und des Profils; sie enthält kein Skript |
 | [AGENTS.md](AGENTS.md), [CLAUDE.md](../../CLAUDE.md), [TODO_FOR_AI.md](TODO_FOR_AI.md) | **Anweisungen für den KI-Agenten.** Der Agent lädt sie beim Öffnen des Ordners selbst und führt die Person durch den ersten Lauf (Vorstellung, Zustimmung, die Lebensgeschichte, Dokumente, die Wissensbasis, dann die Sucheinrichtung: was, wo, Radius, Verkehrsmittel) |
 | [Local_Data/Resume](../../Local_Data/Resume/README.md), [CoverLetter](../../Local_Data/CoverLetter/README.md) | Vorlagen für Lebenslauf und Anschreiben (Word; ein PDF wird im selben Ordner in Word umgewandelt) |

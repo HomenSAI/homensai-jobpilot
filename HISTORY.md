@@ -2,6 +2,7 @@
 
 Short summary of every release in plain words. Technical details are in CHANGELOG.md. One line per release: `- version | date | text`.
 
+- 1.25.0 | 20 December 2026 | New Russian prompt page, clearer monthly approvals and profile checks in statistics.
 - 1.24.2 | 12 October 2026 | The statistics page refuses inconsistent data (impossible dates, future facts, wrong archive links), and a release always uses the commit that passed the privacy check.
 - 1.24.1 | 10 October 2026 | The statistics page has the project menu at the top, like the other pages.
 - 1.24.0 | 10 October 2026 | Every day a full archive of your data is made; the statistics page reminds you to copy it to a USB stick and links the folder.

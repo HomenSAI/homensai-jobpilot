@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Промпты для начала работы · HomenS.AI JobPilot</title>
+<style>
+@font-face{font-family:Plex;src:url(../../assets/fonts/IBMPlexSans-Regular.woff2)}
+@font-face{font-family:Plex;src:url(../../assets/fonts/IBMPlexSans-Bold.woff2);font-weight:bold}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f7;color:#172e40;font:17px/1.5 Plex,system-ui,sans-serif}
+main{width:min(820px,92%);margin:30px auto}
+header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#00665f;text-underline-offset:4px}
+header b{font-size:20px} header span{color:#007268}
+article{margin:26px 0 34px;border-radius:22px;background:#102e40;color:white;padding:clamp(18px,4vw,36px);box-shadow:0 12px 30px #18354817}
+h1{font-size:clamp(29px,5vw,41px);line-height:1.12;margin:12px 0}
+h2{font-size:23px;margin-bottom:12px}
+small{color:#84e6ce;letter-spacing:.1em;font-weight:bold}
+ol{padding-left:24px}li{margin:6px 0}li::marker{color:#87e8d0;font-weight:bold}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;border-radius:12px;padding:16px;background:#f1f5f7;color:#193347;margin:12px 0}
+article pre{background:#fff}
+button{display:none;cursor:pointer;background:#095954;color:white;border:0;border-radius:10px;min-height:48px;padding:12px 20px;font:bold 17px Plex,system-ui}
+.js button{display:inline-block}article button{background:#91f0d7;color:#102e40}
+button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #d49724;outline-offset:3px}
+output{font-size:15px;flex:1 1 165px}
+details{background:white;border:1px solid #d4dfe2;border-radius:14px;padding:0 18px;margin:9px 0}
+details[open]{padding-bottom:18px}
+summary{padding:16px 0;cursor:pointer;font-weight:bold}summary::marker{color:#007268}
+footer{font-size:14px;margin:26px 0;color:#435970}
+@media(max-width:500px){main{margin:15px auto}button{width:100%}pre{padding:12px}output:empty{display:none}}
+</style>
+</head>
+<body><main>
+<header><b>HomenS<span>.AI</span> JobPilot</b><a href="overview_install.html">Как открыть проект?</a></header>
+<article>
+<small>ПЕРВЫЙ ЗАПУСК</small>
+<h1>Начните с одного сообщения</h1>
+<ol><li>Откройте распакованную папку JobPilot в Codex.</li><li>Скопируйте текст ниже и вставьте в чат с агентом.</li><li>Нажмите Enter и отвечайте на вопросы. Остальные команды пока не нужны.</li></ol>
+<pre tabindex="0">Помоги мне начать работу с JobPilot. Если я скажу «не знаю», предложи простой вариант и спроси, подходит ли он. Говори по-русски, простыми словами, задавай по одному вопросу. Сначала покажи рабочую папку. Если в ней нет AGENTS.md JobPilot, объясни, как открыть нужную папку, и остановись. Прочитай AGENTS.md, TODO_FOR_AI.md и OPERATING_REQUIREMENTS.md. Проверь Local_Data/workspace.json. Если файла нет, начни с A1. Если настройка прервалась, продолжи с сохранённого шага. Если всё готово, выполни часть B в пределах моих разрешений. При повреждении данных остановись и сохрани оригиналы.
+
+Веди меня до первого проверенного черновика отклика. До моего согласия не просматривай личные материалы. Помоги описать опыт, подтвердить факты, выбрать работу, район и языки документов. Если поиска нет, попроси текст вакансии. Покажи подходящие варианты, дождись моего выбора и подготовь резюме, сопроводительное письмо и текст отклика. Объясни, где их открыть и что проверить. Сохраняй прогресс после каждого ответа по правилам проекта. В конце каждого этапа скажи, что готово и что делать дальше. Если что-то недоступно, объясни следующий шаг. Не открывай почту, не создавай фоновые задачи, не планируй и не отправляй письма по этому сообщению.</pre>
+<div class="actions"><button type="button">Скопировать первый промпт</button><output aria-live="polite"></output></div>
+<noscript>Выделите текст в белом блоке и скопируйте вручную.</noscript>
+</article>
+<h2>Если вы уже начали</h2>
+<details><summary>Продолжить после перерыва</summary><pre tabindex="0">JobPilot, следуй AGENTS.md и TODO_FOR_AI.md. Покажи, на чём мы остановились. Проверь сохранённый этап, журнал и незавершённые действия. Продолжи с первого пропущенного шага без повторной анкеты. Не повторяй операции с неизвестным результатом. Отвечай по-русски. Не отправляй и не планируй письма.</pre><div class="actions"><button type="button">Скопировать промпт</button><output aria-live="polite"></output></div></details>
+<details><summary>Я запутался</summary><pre tabindex="0">JobPilot, следуй AGENTS.md и TODO_FOR_AI.md. Объясни в трёх коротких строках, что уже готово, чего не хватает и куда мне нажать сейчас. Ничего не меняй. Отвечай по-русски. Не отправляй и не планируй письма.</pre><div class="actions"><button type="button">Скопировать промпт</button><output aria-live="polite"></output></div></details>
+<details><summary>Добавить документы или исправить опыт</summary><pre tabindex="0">JobPilot, следуй AGENTS.md и TODO_FOR_AI.md. Уточни, для кого обновляем данные, и спроси разрешение на чтение выбранных файлов. Сохрани оригиналы. Покажи новые и спорные факты по одному для подтверждения. Отметь, какие черновики устарели. Отвечай по-русски. Не отправляй и не планируй письма.</pre><div class="actions"><button type="button">Скопировать промпт</button><output aria-live="polite"></output></div></details>
+<details><summary>Найти вакансии рядом</summary><pre tabindex="0">JobPilot, следуй AGENTS.md и TODO_FOR_AI.md. Проверь мои условия поиска. Предложи до пяти подходящих вакансий, начиная с ближайшей. Для каждой покажи источник, дату проверки, дорогу, совпадения и пробелы. Исключи дубли. Если доступа к поиску нет, попроси ссылку или текст. Отвечай по-русски. Не отправляй и не планируй письма.</pre><div class="actions"><button type="button">Скопировать промпт</button><output aria-live="polite"></output></div></details>
+<details><summary>Подготовить отклик</summary><pre tabindex="0">JobPilot, следуй AGENTS.md и TODO_FOR_AI.md. Спроси, какую вакансию я выбрал. Проверь требования и контакт. По подтверждённым фактам подготовь отдельные резюме, сопроводительное письмо и EMAIL_TO_SEND.txt. Покажи перевод, вложения, пути к файлам и всё, что ещё нужно проверить. Отвечай по-русски. Не отправляй и не планируй письма.</pre><div class="actions"><button type="button">Скопировать промпт</button><output aria-live="polite"></output></div></details>
+<details><summary>Проверить перед отправкой</summary><pre tabindex="0">JobPilot, следуй AGENTS.md и TODO_FOR_AI.md. Покажи отправителя, получателя и его источник, тему, перевод письма, вложения и дату. Проверь совпадение с одобренной версией, лимит, повторы адреса и календарь. Перечисли препятствия. Это только проверка, согласия на отправку я не даю. Отвечай по-русски. Не отправляй и не планируй письма.</pre><div class="actions"><button type="button">Скопировать промпт</button><output aria-live="polite"></output></div></details>
+<details><summary>Составить план на месяц</summary><pre tabindex="0">JobPilot, следуй AGENTS.md и TODO_FOR_AI.md. Покажи учтённые отклики JobPilot по всем моим профилям, резервы, спорные попытки и свободные места. Уточни мои пожелания. После моего ответа предложи черновик плана с датами, выходными и часовым поясом. Не резервируй места. Отвечай по-русски. Не отправляй и не планируй письма.</pre><div class="actions"><button type="button">Скопировать промпт</button><output aria-live="polite"></output></div></details>
+<details><summary>Разобрать ответы работодателей</summary><pre tabindex="0">JobPilot, следуй AGENTS.md и TODO_FOR_AI.md. Если ранее разрешено чтение почты, проверь выбранный аккаунт и все страницы ответов, включая старые заявки. Иначе попроси обезличенный текст. Выдели приглашения, сроки и вопросы. Отдели автоответы и ошибки доставки. Предложи черновики ответов. Укажи пробелы проверки. Отвечай по-русски. Не отправляй и не планируй письма.</pre><div class="actions"><button type="button">Скопировать промпт</button><output aria-live="polite"></output></div></details>
+<details><summary>Показать статистику</summary><pre tabindex="0">JobPilot, следуй AGENTS.md и TODO_FOR_AI.md. Спроси месяц и составь локальный отчёт по журналу. Отдельно покажи подтверждённые отправки, ответы на старые и новые заявки, отказы и приглашения. Укажи дату обновления и дай путь к статистике. Отвечай по-русски. Не отправляй и не планируй письма.</pre><div class="actions"><button type="button">Скопировать промпт</button><output aria-live="polite"></output></div></details>
+<details><summary>Сохранить работу или восстановить копию</summary><pre tabindex="0">JobPilot, следуй AGENTS.md и TODO_FOR_AI.md. Уточни, нужна копия или проверка восстановления. Для копии проверь место и контрольные суммы. Восстанавливай только в отдельную папку без доступа к почте. Сверь журнал и файлы, не заменяй оригиналы. Отвечай по-русски. Не отправляй и не планируй письма.</pre><div class="actions"><button type="button">Скопировать промпт</button><output aria-live="polite"></output></div></details>
+<footer><a href="PROJECT_OVERVIEW.html">← К обзору</a><span data-app-version>v1.25.0</span><span>© 2026 Serhii Khomenko · HomenS.AI</span></footer>
+</main>
+<script>
+document.querySelectorAll('button').forEach(button=>{
+ const box=button.closest('article,details'),pre=box.querySelector('pre'),out=box.querySelector('output');
+ button.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(pre.textContent);
+   out.textContent='Скопировано. Вставьте в чат и нажмите Enter.';
+  }catch{
+   pre.focus();
+   const range=document.createRange();range.selectNodeContents(pre);
+   const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+   out.textContent='Текст выделен. Нажмите Ctrl+C или выберите «Копировать».';
+  }
+ };
+});
+document.documentElement.classList.add('js');
+</script></body></html>

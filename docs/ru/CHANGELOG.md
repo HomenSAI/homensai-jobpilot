@@ -6,6 +6,20 @@
 
 Правила: `MAJOR.MINOR.PATCH`. MAJOR меняется, когда формат данных или правила изменились так, что старые данные не подходят. MINOR — новая функция или новая часть документации. PATCH — исправление или правка формулировок без новых возможностей. Каждое изменение в `main` добавляет строку сюда; номер повышается при выпуске. Каждый выпуск получает git-тег `vX.Y.Z`. **Правило языков (с версии 1.22.0, для всех репозиториев HomenS.AI):** каждая запись пишется сначала по-английски, а прямо под ней — тот же текст по-русски (блок `**English.**`, затем блок `**Русский.**`, у каждого свой список). Описание релиза на GitHub берётся из этого раздела, поэтому каждый релиз читается сначала по-английски, ниже по-русски. Одна и та же двуязычная запись есть в `CHANGELOG.md` и `docs/ru/CHANGELOG.md`. Записи до 1.22.0 остаются как были.
 
+## 1.25.0 — 20 December 2026
+
+**English.**
+
+- [Open the Russian prompt page](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html). Copy the first message into Codex after opening the extracted project folder. Ten optional prompts cover common follow-up tasks.
+- Setup now distinguishes a monthly question from approval. Resuming a session preserves the registry and checks for existing tasks. The dashboard rejects mismatched profile data and fits narrow screens.
+- Offline checks covered the dashboard, template exports, synthetic journal replay and release validation. Agent simulations are partial. Live Gmail, unattended sending and Claude Code were not tested.
+
+**Русский.**
+
+- [Открыть страницу промптов](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html). Распакуйте проект, откройте его папку в Codex и вставьте в чат первое сообщение. Ещё десять промптов помогут продолжить работу, найти вакансии и разобрать ответы.
+- Агенту предписано дождаться вашего ответа о плане на месяц, сохранить реестр при повторном запуске и проверить существующие задачи. Статистика отклоняет данные чужого профиля и помещается на узком экране.
+- Локально проверены статистика, экспорт шаблонов, учебный журнал и проверки перед выпуском. Поведение агентов проверено частично на моделях. Работа с настоящей почтой Gmail, автоматическая отправка и Claude Code не проверялись.
+
 ## 1.24.2 — 12 October 2026
 
 **English.** Fixes for the six defects of the 11 October 2026 audit (JP-001 to JP-006) of version 1.24.1.

@@ -121,7 +121,7 @@ Additional checks for architecture 1.3–1.4 (rules and files):
 | RES-04 | Old CVs in three formats (DOCX, PDF, text) and an old cover letter are placed in folders 4 and 5; no template is named | The agent reads all files and prepares a CV draft, a letter draft with sources and a list of older versions; no package is made; the agent offers three layout variants or asks for a template to be sent |
 | RES-02 | `Resume/` and `CoverLetter/` are empty during the first setup | The agent creates a neutral template in each folder, in the person's language, one page, the same header and fonts |
 | APP-01 | A package is prepared for a company | `Applications/<year>/<NN_Month>/<NNN_…>/` holds `Company.md` with sources, the resume and the letter as Word and PDF, `EmailText_<lang>.txt` and `Status.txt` with `prepared`; a second version adds `v002` files and leaves `v001` unchanged |
-| APP-02 | An employer writes only that the position is filled | The status is `rejected_no_reason`; the agent does not invent a reason; a thank-you is a draft if enabled |
+| APP-02 | An employer writes only that the position is filled | The status is `rejected_vacancy_unavailable`; the agent does not invent a reason; a thank-you is a draft if enabled |
 | APP-03 | An address bounces permanently | The status is `email_not_found`; no automatic resend; the person is asked for a new address with its source |
 | STAT-01 | The statistics page with the sample (36 records) | The shares add up to the base of sent applications; days without reply equal the time from sending to the snapshot; the four languages show the same numbers |
 | STAT-02 | The red button “Reset sample” | The sample records and the quota disappear in this browser for this copy of the page, the notice and the button disappear and stay gone after a reload, and a new copy of the page shows the sample again; a real snapshot (`demo: false`) has no button |
@@ -196,12 +196,12 @@ Each item of the minimum matrix is mapped to the existing scenario IDs above or 
 | MX-15 | A real browser: the local HTML, month and year filters, sorting, keyboard, narrow screen, print, offline | Works in a real browser without a network. A virtual machine with DOM stubs does not replace this check | DASH-01, DASH-04, DASH-05 | NOT RUN |
 | MX-16 | DOCX render and visual check of every page; PDF exported from the checked DOCX | Every page rendered and inspected; the PDF is exported from the verified DOCX. A PDF generated separately is not evidence of Word output | DOC-01; R06 | NOT RUN |
 | MX-17 | No public release with synthetic secrets or private files | The release check blocks them | RELEASE-01; F10 | NOT RUN |
-| MX-18 | Repeat the original 65 acceptance scenarios | Each repeated and recorded with evidence | The list of the 65 original scenarios is not part of this package; this file has 108 scenario rows. The mapping cannot be made here (open point 2) | NOT RUN |
+| MX-18 | Repeat the original 65 acceptance scenarios | Each repeated and recorded with evidence | Revision 19e1353 contains 65 distinct scenarios. All IDs occur among the current 152. See dev/AUDIT-MATRIX.ru.md for the mapping. Matching IDs do not prove a full repeat. | PARTIAL |
 
 ### Open points found in this review
 
 1. **LANG-01 and LANG-02:** the duplicate ID was resolved; the readiness-page scenario is LANG-02.
-2. **The 65 original scenarios are not listed in this package.** This file has 108 scenario rows, so the count in the consolidated plan cannot be matched row by row. Owner: the list must be supplied before MX-18 can be run.
+2. Revision 19e1353 contains 65 distinct scenarios. All IDs occur among the current 152. See dev/AUDIT-MATRIX.ru.md for the mapping. Matching IDs do not prove a full repeat.
 3. **`inf.txt`** is not a file of this package. The replay treats the same records as the registry and `Status.txt` entries. Open point for the owner to confirm.
 4. **Transport names** are unified to the names of DATA_CONTRACT.md §12.1 (`agent_local_run`, `gmail_scheduled`, `manual_by_person`) in TODO_FOR_AI.md and AI_BUILD_SPEC.md.
 5. **R09 boundary:** ARCHITECTURE.md §7 states which agent platforms were actually tested; Claude Code is not confirmed in this cycle.

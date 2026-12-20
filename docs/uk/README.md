@@ -24,7 +24,7 @@
 | [overview_install.html](overview_install.html) | Покрокове встановлення (спочатку агент, потім архів проєкту, потім підключення) |
 | [USER_GUIDE.md](USER_GUIDE.md) | Та сама інструкція зі встановлення у форматі Markdown |
 | [OPERATING_REQUIREMENTS.md](OPERATING_REQUIREMENTS.md) | Місячна підготовка, Gmail, архіви, звіти та процедури перевірки готовності |
-| [dashboard_template/index.html](../../dashboard_template/index.html) | Сторінка статистики: роки, місяці й дні, сортування за датою і результатом. Дані містяться у `summary.js` поруч (тут — зразкові дані) |
+| [dashboard_template/index.html](../../dashboard_template/index.html?lang=uk) | Сторінка статистики: роки, місяці й дні, сортування за датою і результатом. Дані містяться у `summary.js` поруч (тут — зразкові дані) |
 | [dashboard_template/readiness.html](../../dashboard_template/readiness.html) | Статичний шаблон сторінки готовності налаштування та профілю, яку веде агент; він не містить скрипта |
 | [AGENTS.md](./AGENTS.md), [CLAUDE.md](../../CLAUDE.md), [TODO_FOR_AI.md](./TODO_FOR_AI.md) | **Інструкції для ШІ-агента.** Агент завантажує їх сам, коли відкривається папка, і далі веде людину через перший запуск (знайомство, згода, історія людини, документи, база знань, потім налаштування пошуку: що, де, радіус, транспорт) |
 | [Local_Data/Resume](../../Local_Data/Resume/README.md), [CoverLetter](../../Local_Data/CoverLetter/README.md) | Шаблони резюме та супровідного листа (Word; PDF перетворюється на Word у тій самій папці) |

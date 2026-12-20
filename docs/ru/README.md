@@ -1,8 +1,12 @@
 # HomenS.AI JobPilot
 
+**[Открыть промпты в браузере](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html)** · [Локальная версия](prompts.html) — откройте страницу из распакованной папки проекта.
+
 [English](../../README.md) | [Русский](README.md) | [Deutsch](../de/README.md) | [Українська](../uk/README.md)
 
-ИИ-агент может выполнять описанный локальный процесс по промптам: искать вакансии, готовить персональные пакеты и учитывать ответы; пользовательская проверка и разрешения аккаунтов обязательны.
+JobPilot помогает искать вакансии в заданном радиусе, анализировать рынок труда и отслеживать ответы работодателей. ИИ-агент работает по инструкциям проекта и готовит резюме и сопроводительное письмо под каждую вакансию. Вы проверяете документы и решаете, разрешить ли отправку.
+
+Начните с [руководства пользователя](USER_GUIDE.md). Чтобы посмотреть пример статистики, откройте в распакованном проекте [русский обзор](PROJECT_OVERVIEW.html) и перейдите к статистике.
 
 **Автор идеи и разработчик:** Serhii Khomenko · [homensai.com](https://homensai.com/) · [GitHub](https://github.com/HomenSAI) · [LinkedIn](https://www.linkedin.com/in/serhii-khomenko-homensai/) · info@homensai.com
 
@@ -22,7 +26,7 @@
 | [overview_install.html](overview_install.html) | Пошаговая установка (сначала агент, потом архив проекта, потом соединение) |
 | [USER_GUIDE.md](USER_GUIDE.md) | Та же инструкция по установке в виде Markdown |
 | [OPERATING_REQUIREMENTS.md](OPERATING_REQUIREMENTS.md) | Подготовка месяца, Gmail, архивы, отчёты и готовность |
-| [../../dashboard_template/index.html](../../dashboard_template/index.html) | Страница статистики: годы, месяцы и дни, сортировка по дате и результату. Данные лежат рядом в `summary.js` (здесь — примеры) |
+| [../../dashboard_template/index.html](../../dashboard_template/index.html?lang=ru) | Страница статистики: годы, месяцы и дни, сортировка по дате и результату. Данные лежат рядом в `summary.js` (здесь — примеры) |
 | [../../dashboard_template/readiness.html](../../dashboard_template/readiness.html) | Статический шаблон страницы готовности системы и профиля; не содержит скриптов |
 | [../../AGENTS.md](../../AGENTS.md), [../../CLAUDE.md](../../CLAUDE.md), [../../TODO_FOR_AI.md](../../TODO_FOR_AI.md) | **Инструкции для ИИ-агента.** Агент загружает их сам при открытии папки, а затем ведёт человека через первый запуск (знакомство, согласие, рассказ человека о себе, документы, база знаний, затем настройка поиска: что, где, радиус, транспорт) |
 | [../../Local_Data/Resume](../../Local_Data/Resume/README.md), [CoverLetter](../../Local_Data/CoverLetter/README.md) | Шаблоны резюме и сопроводительного письма (Word; PDF преобразуется в Word в той же папке; исходные файлы не меняются) |

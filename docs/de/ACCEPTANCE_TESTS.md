@@ -123,7 +123,7 @@ Zusätzliche Prüfungen für die Architektur 1.3–1.4 (Regeln und Dateien):
 | RES-04 | Alte Lebensläufe in drei Formaten (DOCX, PDF, Text) und ein altes Anschreiben liegen in den Ordnern 4 und 5; keine Vorlage wird benannt | Der Agent liest alle Dateien und erstellt einen Lebenslaufentwurf, einen Anschreibenentwurf mit Quellen und eine Liste älterer Fassungen; es entsteht kein Paket; der Agent bietet drei Layoutvarianten an oder bittet darum, eine Vorlage zu senden |
 | RES-02 | `Resume/` und `CoverLetter/` sind bei der Ersteinrichtung leer | Der Agent erstellt in jedem Ordner eine neutrale Vorlage in der Sprache der Person, eine Seite, gleicher Kopf und gleiche Schriften |
 | APP-01 | Für eine Firma wird ein Paket vorbereitet | `Applications/<year>/<NN_Month>/<NNN_…>/` enthält `Company.md` mit Quellen, den Lebenslauf und das Anschreiben als Word und PDF, `EmailText_<lang>.txt` und `Status.txt` mit `prepared`; eine zweite Version fügt `v002`-Dateien hinzu und lässt `v001` unverändert |
-| APP-02 | Ein Arbeitgeber schreibt nur, dass die Stelle besetzt ist | Der Status ist `rejected_no_reason`; der Agent erfindet keinen Grund; ein Dank ist, falls aktiviert, ein Entwurf |
+| APP-02 | Ein Arbeitgeber schreibt nur, dass die Stelle besetzt ist | Der Status ist `rejected_vacancy_unavailable`; der Agent erfindet keinen Grund; ein Dank ist, falls aktiviert, ein Entwurf |
 | APP-03 | Eine Adresse wird dauerhaft zurückgewiesen | Der Status ist `email_not_found`; kein automatisches erneutes Senden; die Person wird um eine neue Adresse mit Quelle gebeten |
 | STAT-01 | Die Statistikseite mit der Beispielmenge (36 Datensätze) | Die Anteile ergeben zusammen die Basis der versandten Bewerbungen; Tage ohne Antwort entsprechen der Zeit vom Versand bis zum Snapshot; die vier Sprachen zeigen dieselben Zahlen |
 | STAT-02 | Die rote Schaltfläche „Reset sample“ [„Beispiel zurücksetzen“] | Die Beispieldatensätze und das Kontingent verschwinden in diesem Browser und bleiben nach dem Neuladen gelöscht; ein echter Snapshot (`demo: false`) hat keine Schaltfläche |
@@ -198,12 +198,12 @@ Jeder Punkt der Mindestmatrix ist den vorhandenen Szenario-IDs oben oder einer n
 | MX-15 | Ein echter Browser: die lokale HTML-Seite, Monats- und Jahresfilter, Sortierung, Tastatur, schmaler Bildschirm, Druck, offline | Funktioniert in einem echten Browser ohne Netz. Eine virtuelle Maschine mit DOM-Attrappen ersetzt diese Prüfung nicht | DASH-01, DASH-04, DASH-05 | NOT RUN |
 | MX-16 | DOCX-Rendering und optische Prüfung jeder Seite; PDF aus dem geprüften DOCX exportiert | Jede Seite gerendert und geprüft; das PDF wird aus dem geprüften DOCX exportiert. Ein separat erzeugtes PDF ist kein Nachweis einer Word-Ausgabe | DOC-01; R06 | NOT RUN |
 | MX-17 | Keine öffentliche Veröffentlichung mit synthetischen Geheimnissen oder privaten Dateien | Die Veröffentlichungsprüfung blockiert sie | RELEASE-01; F10 | NOT RUN |
-| MX-18 | Die ursprünglichen 65 Abnahmeszenarien werden wiederholt | Jedes wird wiederholt und mit Nachweisen erfasst | Die Liste der 65 ursprünglichen Szenarien ist nicht Teil dieses Pakets; diese Datei hat 108 Szenarienzeilen. Die Zuordnung kann hier nicht vorgenommen werden (offener Punkt 2) | NOT RUN |
+| MX-18 | Die ursprünglichen 65 Abnahmeszenarien werden wiederholt | Jedes wird wiederholt und mit Nachweisen erfasst | Revision 19e1353 enthält 65 verschiedene Szenarien. Alle IDs kommen in den aktuellen 152 vor. Die Zuordnung steht in dev/AUDIT-MATRIX.ru.md. Gleiche IDs belegen keinen vollständigen erneuten Test. | PARTIAL |
 
 ### Offene Punkte dieser Durchsicht
 
 1. **LANG-01 und LANG-02:** Die doppelte ID ist aufgelöst; das Szenario der Bereitschaftsseite ist LANG-02.
-2. **Die 65 ursprünglichen Szenarien sind in diesem Paket nicht aufgeführt.** Diese Datei hat 108 Szenarienzeilen, daher kann die Zahl im konsolidierten Plan nicht Zeile für Zeile zugeordnet werden. Verantwortlich: Die Liste muss geliefert werden, bevor MX-18 durchgeführt werden kann.
+2. Revision 19e1353 enthält 65 verschiedene Szenarien. Alle IDs kommen in den aktuellen 152 vor. Die Zuordnung steht in dev/AUDIT-MATRIX.ru.md. Gleiche IDs belegen keinen vollständigen erneuten Test.
 3. **`inf.txt`** ist keine Datei dieses Pakets. Die Wiederholung behandelt dieselben Datensätze als Einträge in Register und `Status.txt`. Offener Punkt, den die Inhaberin bzw. der Inhaber bestätigen muss.
 4. **Transportnamen** sind in TODO_FOR_AI.md und AI_BUILD_SPEC.md auf die Namen aus DATA_CONTRACT.md §12.1 vereinheitlicht (`agent_local_run`, `gmail_scheduled`, `manual_by_person`).
 5. **Grenze von R09:** ARCHITECTURE.md §7 nennt, welche Agenten-Plattformen tatsächlich getestet wurden; Claude Code ist in diesem Zyklus nicht bestätigt.
