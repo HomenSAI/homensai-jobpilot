@@ -6,6 +6,16 @@ The project version is in the file [VERSION](VERSION). The project is an AI-agen
 
 Rules: `MAJOR.MINOR.PATCH`. MAJOR changes when data formats or rules change so that old data no longer fits. MINOR is a new feature or a new part of the documentation. PATCH is a fix or a wording change without new capabilities. Every change to `main` adds a line here; the number is raised when a release is made. Each release gets a git tag `vX.Y.Z`. **Language rule (from 1.22.0, for all HomenS.AI repositories):** every entry is written in English first, and the same text in Russian directly below it (`**English.**` block, then `**Русский.**` block, each with its own bullet list). The GitHub release notes are taken from this section, so every release reads English first, Russian below. The same bilingual entry appears in `CHANGELOG.md` and `docs/ru/CHANGELOG.md`. Entries before 1.22.0 are kept as they were written.
 
+## 1.28.1 — 20 December 2026
+
+**English.**
+
+- The version is visible in the bottom-left corner on every page, including mobile layouts, prompt guides, statistics and readiness. It stays in place during scrolling and takes no space in the menu.
+
+**Русский.**
+
+- Номер версии виден внизу слева на каждой странице, включая мобильную раскладку, промпты, статистику и готовность. При прокрутке номер остаётся на месте и не сдвигает меню.
+
 ## 1.28.0 — 20 December 2026
 
 **English.**

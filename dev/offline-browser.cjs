@@ -4,12 +4,12 @@ const {pathToFileURL}=require('node:url'), assert=require('node:assert/strict');
 (async()=>{
  const suite=process.argv[2];
  if(!suite){
-  for(const name of ['guide','languages','statistics']){
+  for(const name of ['guide','languages','statistics','versions']){
    require('node:child_process').execFileSync(process.execPath,[__filename,name],{stdio:'inherit',timeout:90000});
   }
   return;
  }
- assert(['guide','languages','statistics'].includes(suite));
+ assert(['guide','languages','statistics','versions'].includes(suite));
  const b=await chromium.launch({channel:'msedge',headless:true,args:['--disable-background-networking']});
  const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'jp-test-'));
  try{
@@ -23,6 +23,32 @@ const {pathToFileURL}=require('node:url'), assert=require('node:assert/strict');
  await c.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{if(window.deny)throw Error();window.copied=t}}}));
  const open=(f,q='')=>p.goto(pathToFileURL(path.resolve(f)).href+q);
  const visible=s=>p.locator(s).isVisible(),text=s=>p.locator(s).innerText();
+ if(suite==='versions'){
+  const files=require('node:child_process').execFileSync('git',['ls-files','-z','*.html'],{encoding:'utf8'}).split('\0').filter(Boolean);
+  const version='v'+fs.readFileSync('VERSION','utf8').trim();
+  for(const file of files){
+   await open(file);
+   for(const width of [360,1536]){
+    await p.setViewportSize({width,height:800});
+    const result=await p.evaluate(expected=>{
+     const badges=document.querySelectorAll('[data-app-version]');
+     if(badges.length!==1)return 'count '+badges.length;
+     const badge=badges[0];
+     document.documentElement.style.scrollBehavior='auto';
+     for(const y of [0,document.documentElement.scrollHeight]){
+      scrollTo(0,y);
+      const rect=badge.getBoundingClientRect();
+      if(badge.textContent.trim()!==expected || rect.left!==0 || Math.abs(rect.bottom-innerHeight)>1 ||
+         rect.width<35 || rect.height<12 || getComputedStyle(badge).visibility!=='visible')
+        return [badge.textContent,rect.left,rect.bottom,rect.width,rect.height];
+     }
+     return true;
+    },version);
+    assert.equal(result,true,file+' '+width+' '+JSON.stringify(result));
+   }
+  }
+  console.log(version,files.length,'pages, two widths, top and bottom PASS');
+ }
  if(suite==='guide'){
  for(const w of [360,1280]){
   await p.setViewportSize({width:w,height:820});

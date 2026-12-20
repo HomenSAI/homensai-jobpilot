@@ -29,9 +29,21 @@ details[open]{padding-bottom:18px}
 summary{padding:16px 0;cursor:pointer;font-weight:bold}summary::marker{color:#007268}
 footer{font-size:14px;margin:26px 0;color:#435970}
 @media(max-width:500px){main{margin:15px auto}button{width:100%}pre{padding:12px}output:empty{display:none}}
-nav{display:flex;border:1px solid #b8cbd3;border-radius:22px;overflow:hidden}nav a{font-size:14px;text-decoration:none;padding:7px 12px;color:#213b50}nav a:hover{background:#d3e4eb}nav a[aria-current]{background:#102e40;color:white}nav a:focus-visible{outline-offset:-3px}details{scroll-margin:12px}summary{overflow-wrap:anywhere}</style>
+nav{display:flex;border:1px solid #b8cbd3;border-radius:22px;overflow:hidden}nav a{font-size:14px;text-decoration:none;padding:7px 12px;color:#213b50}nav a:hover{background:#d3e4eb}nav a[aria-current]{background:#102e40;color:white}nav a:focus-visible{outline-offset:-3px}details{scroll-margin:12px}summary{overflow-wrap:anywhere}
+/* Keep the version visible without reserving a row in navigation. */
+@media screen {
+ body { padding-bottom:calc(1.7rem + env(safe-area-inset-bottom, 0px)); }
+ [data-app-version] {
+  position:fixed; z-index:1000; left:env(safe-area-inset-left, 0px); bottom:env(safe-area-inset-bottom, 0px);
+  display:block; margin:0; padding:.32rem .55rem; width:max-content;
+  font:600 .75rem/1.1 ui-monospace,Consolas,monospace; letter-spacing:.02em;
+  color:#fff; background:#204e79; border-radius:0 .55rem 0 0; pointer-events:none;
+ }
+}
+@media print { [data-app-version] { display:block; position:static; color:#152637; } }
+</style>
 </head>
-<body><main>
+<body><div class="ver-badge" data-app-version>v1.28.1</div><main>
 <header><b>HomenS<span>.AI</span> JobPilot</b><a href="overview_install.html">How do I open the project?</a><nav aria-label="Language"><a lang="en" hreflang="en" href="prompts.html" aria-current="page">EN</a><a lang="ru" hreflang="ru" href="docs/ru/prompts.html">RU</a><a lang="de" hreflang="de" href="docs/de/prompts.html">DE</a><a lang="uk" hreflang="uk" href="docs/uk/prompts.html">UK</a></nav></header>
 <article>
 <small>GET STARTED</small>
@@ -74,7 +86,7 @@ Apply Part D of TODO_FOR_AI.md as we go. Suggest the next useful step without as
 <details id="interview"><summary>Practice an interview</summary><pre tabindex="0">JobPilot, follow AGENTS.md and Part D of TODO_FOR_AI.md. Reply in English. Confirm vacancy, language and format. Ask five relevant questions one by one and wait for each answer. Give specific feedback and a better example using only my facts after each. Use confirmed STAR stories. Summarize strengths, gaps and three questions for the employer. Do not save practice answers as facts. Use only permitted data. Do not send or schedule mail. Ask one question if information is missing.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
 <h2>Troubleshooting</h2>
 <details id="diagnose"><summary>Diagnose setup and errors</summary><pre tabindex="0">JobPilot, follow AGENTS.md and Part D of TODO_FOR_AI.md. Reply in English. Without changing anything check folder, stage, profile, permissions, tools, lock, last journal entry, unfinished attempts, quota and backup date. Mark each ready, blocked or unchecked with evidence. Suggest one safe next step. Never remove locks, alter originals or reveal secrets. Use only permitted data. Do not send or schedule mail. Ask one question if information is missing.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
-<footer><a href="PROJECT_OVERVIEW.html">← Overview</a><span data-app-version>v1.28.0</span><span>© 2026 Serhii Khomenko · HomenS.AI</span></footer>
+<footer><a href="PROJECT_OVERVIEW.html">← Overview</a><span>© 2026 Serhii Khomenko · HomenS.AI</span></footer>
 </main>
 <script>
 function switchLinks(id){

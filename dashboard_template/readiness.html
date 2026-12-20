@@ -77,10 +77,22 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;margi
 .l-ru,.l-de,.l-uk{display:none}
 html[lang="ru"] .l-en,html[lang="ru"] .l-de,html[lang="ru"] .l-uk,html[lang="de"] .l-en,html[lang="de"] .l-ru,html[lang="de"] .l-uk,html[lang="uk"] .l-en,html[lang="uk"] .l-ru,html[lang="uk"] .l-de{display:none}
 html[lang="ru"] .l-ru,html[lang="de"] .l-de,html[lang="uk"] .l-uk{display:inline}
+
+/* Keep the version visible without reserving a row in navigation. */
+@media screen {
+ body { padding-bottom:calc(1.7rem + env(safe-area-inset-bottom, 0px)); }
+ [data-app-version] {
+  position:fixed; z-index:1000; left:env(safe-area-inset-left, 0px); bottom:env(safe-area-inset-bottom, 0px);
+  display:block; margin:0; padding:.32rem .55rem; width:max-content;
+  font:600 .75rem/1.1 ui-monospace,Consolas,monospace; letter-spacing:.02em;
+  color:#fff; background:#204e79; border-radius:0 .55rem 0 0; pointer-events:none;
+ }
+}
+@media print { [data-app-version] { display:block; position:static; color:#152637; } }
 </style>
 </head>
 <body>
-<div class="ver-badge" data-app-version style="width:max-content">v1.28.0</div>
+<div class="ver-badge" data-app-version style="width:max-content">v1.28.1</div>
 <header><strong>HomenS.AI JobPilot</strong><span><a href="{{STATISTICS_HREF}}"><span class="l-en">Open statistics</span><span class="l-ru">Открыть статистику</span><span class="l-de">Statistik öffnen</span><span class="l-uk">Відкрити статистику</span></a> · <a href="{{OVERVIEW_HREF}}"><span class="l-en">Project guide</span><span class="l-ru">Руководство</span><span class="l-de">Anleitung</span><span class="l-uk">Посібник</span></a></span></header>
 <main>
 

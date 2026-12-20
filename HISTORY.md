@@ -2,6 +2,7 @@
 
 Short summary of every release in plain words. Technical details are in CHANGELOG.md. One line per release: `- version | date | text`.
 
+- 1.28.1 | 20 December 2026 | The version stays visible at the bottom left on every page.
 - 1.28.0 | 20 December 2026 | Twelve new guided workflows, from checking a vacancy to practicing an interview.
 - 1.27.0 | 20 December 2026 | Prompt guide in four languages and a consistent dashboard header.
 - 1.26.0 | 20 December 2026 | New start button and approved weekday scheduling for Gmail.
