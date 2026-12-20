@@ -2,6 +2,8 @@
 
 **[Open prompts](https://homensai.github.io/homensai-jobpilot/prompts.html)** · [Get started](prompts.html)
 
+Start with the first message. The agent offers checks, interview practice and help with replies as needed. There are 24 prompts in total.
+
 [English](README.md) | [Русский](docs/ru/README.md) | [Deutsch](docs/de/README.md) | [Українська](docs/uk/README.md)
 
 **На русском** · JobPilot помогает искать вакансии в заданном радиусе, сравнивать требования работодателей, адаптировать резюме и отслеживать ответы. Для работы нужен ИИ-агент. Отправка писем требует вашего разрешения. [Описание и начало работы](docs/ru/README.md) · [Руководство](docs/ru/USER_GUIDE.md)

@@ -2,6 +2,8 @@ Deutsche Fassung. Maßgeblich ist die englische Fassung (Datei im Hauptverzeichn
 
 **[Prompts öffnen](https://homensai.github.io/homensai-jobpilot/docs/de/prompts.html)** · [Erste Schritte](prompts.html)
 
+Beginnen Sie mit der ersten Nachricht. Der Assistent bietet passende Prüfungen, Gesprächstraining und Hilfe bei Antworten an. Insgesamt gibt es 24 Prompts.
+
 # HomenS.AI JobPilot
 
 [English](../../README.md) | [Русский](../ru/README.md) | [Deutsch](README.md) | [Українська](../uk/README.md)

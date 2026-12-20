@@ -23,7 +23,45 @@ def checksum(p):
 
 if not __debug__:raise RuntimeError("Run without -O")
 prompts=re.findall(r'<pre tabindex="0">(.*?)</pre>',read("docs/ru/prompts.html"),re.S)
-assert len(prompts)==12 and all("AGENTS.md" in p and "TODO_FOR_AI.md" in p for p in prompts)
+assert len(prompts)==24 and all("AGENTS.md" in p and "TODO_FOR_AI.md" in p for p in prompts)
+# Part D: compare the actual copyable commands with the corresponding playbooks.
+# The examples below are a reference model, not an execution of an LLM.
+ids="exclusions safety fit availability verify queue today followup rejections star interview diagnose".split()
+for folder in [Path("."),*(Path("docs")/l for l in ("ru","de","uk"))]:
+    page=read(folder/"prompts.html")
+    guide=read(folder/"TODO_FOR_AI.md")
+    assert len(set(re.findall(r'<details id="([^"]+)"',page)))==23
+    assert "TODO_FOR_AI.md" in page.split("</pre>",1)[0]
+    for i,slug in enumerate(ids,1):
+        block=page.split('<details id="'+slug+'">',1)[1].split('</details>',1)[0]
+        title=block.split("</summary>")[0].split("<summary>")[1]
+        rule=guide.split("### "+str(i)+". "+title+"\n\n",1)[1].split("\n",1)[0]
+        assert rule and rule in block and "AGENTS.md" in block and "TODO_FOR_AI.md" in block
+def fit(requirements):
+    known=[v for v in requirements.values() if v is not None]
+    return (round(100*sum(known)/(2*len(known))) if known else None,len(known),len(requirements))
+assert fit({"experience":2,"language":1,"licence":None})==(75,2,3)
+assert fit({"mandatory":None})==(None,0,1)
+assert fit({"shift":0,"skills":2})==(50,2,2)
+assert fit({})==(None,0,0)
+def review(excluded=False,risk=False,source="open",changed=False,verified=True):
+    if excluded or risk or source=="closed":return "hold"
+    if source!="open" or not verified:return "check"
+    if changed:return "new approval"
+    return "reviewed"
+assert review(excluded=True)=="hold" and review(risk=True)=="hold"
+assert review(source="closed")=="hold" and review(source=None)=="check"
+assert review(changed=True)=="new approval" and review(verified=False)=="check"
+def remind(sent,complete,waited,events):
+    return sent and complete and waited and not set(events).intersection({"reply","bounce","rejection","reminder","stop"})
+assert remind(True,True,True,[])
+for event in ["reply","bounce","rejection","reminder","stop"]:
+    assert not remind(True,True,True,[event])
+assert not remind(True,False,True,[]) and not remind(False,True,True,[]) and not remind(True,True,False,[])
+responses=[("a","rejected_no_reason"),("a","rejected_no_reason"),("b","rejected_vacancy_unavailable"),
+           ("c","email_not_found"),("d","sent_waiting")]
+assert {k for k,s in responses if s.startswith("rejected_")}=={"a","b"}
+print("Part D: 48 playbook/command pairs, fit, eligibility, follow-up and rejection models PASS")
 script=read("TODO_FOR_AI.md")
 resume=dict(re.findall(r"^\| \x60(\w+)\x60 \| (A\d)",script,re.M))
 def next_step(f):

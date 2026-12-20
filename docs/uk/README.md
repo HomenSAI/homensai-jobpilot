@@ -2,6 +2,8 @@
 
 **[Відкрити промпти](https://homensai.github.io/homensai-jobpilot/docs/uk/prompts.html)** · [Перший запуск](prompts.html)
 
+Почніть із першого повідомлення. Агент запропонує перевірки, підготовку до співбесіди й аналіз відповідей у потрібний момент. Загалом є 24 промпти.
+
 # HomenS.AI JobPilot
 
 [English](../../README.md) | [Русский](../ru/README.md) | [Deutsch](../de/README.md) | [Українська](README.md)

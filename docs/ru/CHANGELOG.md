@@ -6,6 +6,20 @@
 
 Правила: `MAJOR.MINOR.PATCH`. MAJOR меняется, когда формат данных или правила изменились так, что старые данные не подходят. MINOR — новая функция или новая часть документации. PATCH — исправление или правка формулировок без новых возможностей. Каждое изменение в `main` добавляет строку сюда; номер повышается при выпуске. Каждый выпуск получает git-тег `vX.Y.Z`. **Правило языков (с версии 1.22.0, для всех репозиториев HomenS.AI):** каждая запись пишется сначала по-английски, а прямо под ней — тот же текст по-русски (блок `**English.**`, затем блок `**Русский.**`, у каждого свой список). Описание релиза на GitHub берётся из этого раздела, поэтому каждый релиз читается сначала по-английски, ниже по-русски. Одна и та же двуязычная запись есть в `CHANGELOG.md` и `docs/ru/CHANGELOG.md`. Записи до 1.22.0 остаются как были.
 
+## 1.28.0 — 20 December 2026
+
+**English.**
+
+- [Start with one message](https://homensai.github.io/homensai-jobpilot/prompts.html). The agent suggests the next step as needed. Each of the four languages now offers 24 prompts.
+- Twelve new workflows cover exclusions, suspicious listings, job fit with evidence, vacancy availability, document review, a nine-stage queue, daily priorities, follow-up drafts, rejection analysis, STAR stories, interview practice and troubleshooting.
+- Prompt-based only. No server, new API or additional access required. Offline checks cover the interface and synthetic examples. Live mail and end-to-end agent behavior have not been verified.
+
+**Русский.**
+
+- [Начните с одного сообщения](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html). Агент предлагает следующий шаг по ситуации. Теперь на каждом из четырёх языков доступно 24 промпта.
+- Добавлены исключения, поиск признаков мошенничества, оценка соответствия с объяснением, проверка актуальности вакансии и документов, очередь из девяти этапов, сводка дня, черновик напоминания, разбор отказов, истории STAR, тренировка собеседования и диагностика.
+- Всё работает через инструкции для ИИ. Сервер, новый API и дополнительные разрешения не требуются. Локально проверены интерфейс и учебные примеры. Реальная почта и полный цикл работы агентов не проверялись.
+
 ## 1.27.0 — 20 December 2026
 
 **English.**

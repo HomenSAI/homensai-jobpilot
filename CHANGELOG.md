@@ -6,6 +6,20 @@ The project version is in the file [VERSION](VERSION). The project is an AI-agen
 
 Rules: `MAJOR.MINOR.PATCH`. MAJOR changes when data formats or rules change so that old data no longer fits. MINOR is a new feature or a new part of the documentation. PATCH is a fix or a wording change without new capabilities. Every change to `main` adds a line here; the number is raised when a release is made. Each release gets a git tag `vX.Y.Z`. **Language rule (from 1.22.0, for all HomenS.AI repositories):** every entry is written in English first, and the same text in Russian directly below it (`**English.**` block, then `**Русский.**` block, each with its own bullet list). The GitHub release notes are taken from this section, so every release reads English first, Russian below. The same bilingual entry appears in `CHANGELOG.md` and `docs/ru/CHANGELOG.md`. Entries before 1.22.0 are kept as they were written.
 
+## 1.28.0 — 20 December 2026
+
+**English.**
+
+- [Start with one message](https://homensai.github.io/homensai-jobpilot/prompts.html). The agent suggests the next step as needed. Each of the four languages now offers 24 prompts.
+- Twelve new workflows cover exclusions, suspicious listings, job fit with evidence, vacancy availability, document review, a nine-stage queue, daily priorities, follow-up drafts, rejection analysis, STAR stories, interview practice and troubleshooting.
+- Prompt-based only. No server, new API or additional access required. Offline checks cover the interface and synthetic examples. Live mail and end-to-end agent behavior have not been verified.
+
+**Русский.**
+
+- [Начните с одного сообщения](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html). Агент предлагает следующий шаг по ситуации. Теперь на каждом из четырёх языков доступно 24 промпта.
+- Добавлены исключения, поиск признаков мошенничества, оценка соответствия с объяснением, проверка актуальности вакансии и документов, очередь из девяти этапов, сводка дня, черновик напоминания, разбор отказов, истории STAR, тренировка собеседования и диагностика.
+- Всё работает через инструкции для ИИ. Сервер, новый API и дополнительные разрешения не требуются. Локально проверены интерфейс и учебные примеры. Реальная почта и полный цикл работы агентов не проверялись.
+
 ## 1.27.0 — 20 December 2026
 
 **English.**

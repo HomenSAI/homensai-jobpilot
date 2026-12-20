@@ -75,18 +75,32 @@ const {pathToFileURL}=require('node:url'), assert=require('node:assert/strict');
   await open(base+'overview_author.html');
   await p.click('.jp-start');await p.waitForURL('**/prompts.html');
   assert.equal(await p.getAttribute('html','lang'),lang);
-  assert.equal(await p.locator('pre').count(),12);
-  for(const item of await p.locator('article,details').all()){
-   if(await item.locator('summary').count())await item.locator('summary').click();
-   await item.locator('button').click();
-   assert.equal(await p.evaluate(()=>window.copied),await item.locator('pre').textContent());
-  }
+  assert.equal(await p.locator('pre').count(),24);
+  const checked=await p.evaluate(async()=>{
+   let count=0;
+   for(const item of document.querySelectorAll('article,details')){
+    if(item.matches('details'))item.open=true;
+    const button=item.querySelector('button');
+    if(!button.getClientRects().length)throw Error('Hidden button');
+    window.copied=null;
+    button.click();await Promise.resolve();
+    if(window.copied!==item.querySelector('pre').textContent)throw Error('Copy mismatch');
+    count++;
+   }
+   return count;
+  });
+  assert.equal(checked,24);
+  await open(base+'prompts.html','#interview');
+  await p.locator('#interview pre').waitFor({state:'visible'});
+  await p.locator('nav a[lang="de"]').click();
+  await p.locator('#interview pre').waitFor({state:'visible'});
+  assert.equal(await p.getAttribute('html','lang'),'de');
   await open(base+'prompts.html','#gmail');
   await p.locator('nav a[lang="ru"]').click();
   await p.locator('#gmail pre').waitFor({state:'visible'});
   assert.equal(await p.getAttribute('html','lang'),'ru');
  }
- console.log('48 prompts and language switching PASS');
+ console.log('96 prompts and language switching PASS');
  await open('index.html');
  for(const lang of ['ru','uk','de','en']){
   await p.click('.langs a[lang="'+lang+'"]');

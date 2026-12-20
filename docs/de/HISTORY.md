@@ -2,6 +2,7 @@
 
 Kurze Zusammenfassung jeder Veröffentlichung in einfachen Worten. Technische Einzelheiten stehen in CHANGELOG.md. Eine Zeile pro Veröffentlichung: `- Version | Datum | Text`.
 
+- 1.28.0 | 20. Dezember 2026 | Zwölf neue Abläufe von der Stellenprüfung bis zum Vorstellungsgespräch.
 - 1.27.0 | 20. Dezember 2026 | Prompts in vier Sprachen und einheitliche Navigation in der Statistik.
 - 1.26.0 | 20. Dezember 2026 | Neue Startschaltfläche und Gmail-Planung an Werktagen.
 - 1.25.0 | 20. Dezember 2026 | Russische Prompt-Seite, getrennte Monatsfreigabe und Profilprüfung in der Statistik.
