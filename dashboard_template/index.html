@@ -165,21 +165,41 @@ td.time { font-family:var(--mono); white-space:nowrap; color:var(--muted); } td 
 .group-h { font-size:1.3rem; margin:1.4rem 0 .2rem; letter-spacing:-.01em; border-bottom:2px solid var(--accent); padding-bottom:.2rem; }
 @media (max-width:640px) { .hbar, .hbar-q { grid-template-columns:1fr; gap:.2rem; } .track-q .track-t { white-space:normal; } .hbar-v { text-align:left; } }
 
-.topbar .wrap {max-width:108rem} .topbar .nav-main {flex-wrap:nowrap} .topbar .nav-link {flex:none}
-@media(max-width:80rem){.topbar .nav-main{max-height:calc(100dvh - 4.5rem);overflow-y:auto}}
-@media(max-width:34rem){.topbar .brand > span,.ver-badge{display:none}.topbar .wrap{padding-inline:.4rem;gap:.3rem}.langs button{padding-inline:.3rem}}
+.ver-badge { position: fixed; top: 0; left: 0; z-index: 1000; font: 600 .68rem/1 var(--font-mono); letter-spacing: .02em; padding: .3rem .5rem; background: var(--accent); color: var(--accent-text); border-radius: 0 0 8px 0; pointer-events: none; opacity: .92; }
+/* One row for navigation. Keep the start action visible when the menu collapses. */
+.topbar .wrap { max-width:108rem; gap:.75rem; }
+.topbar .nav-main { flex-wrap:nowrap; }
+.topbar .nav-link { flex:none; }
+.jp-start { display:inline-flex; align-items:center; justify-content:center; gap:.52rem; padding:.55rem .95rem; min-height:2.65rem; background:#ffcf61; color:#172734; border-radius:99px; font-size:.875rem; line-height:1.15; font-weight:700; white-space:nowrap; text-decoration:none; }
+.jp-start:hover { color:#102337; background:#ffdb85; box-shadow:0 3px 10px #16293c22; text-decoration:none; }
+.jp-start:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@media (max-width:100rem) { .topbar .site-link { display:none; } .ver-badge { display:none; } }
+@media (max-width:90rem) { .topbar .nav-link { padding-inline:.23rem; letter-spacing:.015em; } .topbar .brand-word .sub { display:none; } }
+@media (max-width:80rem) { .topbar .nav-main { max-height:calc(100dvh - 4.5rem); overflow-y:auto; } }
+@media (max-width:43rem) { .topbar .brand-word { display:none; } .topbar .wrap { padding-inline:.5rem; gap:.35rem; } .topbar .nav-tools { gap:.3rem; } .topbar .langs button { padding-inline:.45rem; } }
+@media (max-width:29rem) { .topbar:has(.jp-start) .brand { display:none; } .topbar .nav-tools:has(.jp-start) { width:100%; justify-content:space-between; } .jp-start { padding:.35rem .55rem; gap:.25rem; font-size:.78rem; } .topbar .langs button { padding-inline:.32rem; } }
+@media (max-width:21.5rem) { .jp-start span { white-space:normal; width:3.3rem; } .topbar .langs button { padding-inline:.24rem; } .topbar .icon-btn { width:2rem; height:2rem; } }
+
+.topbar .nav-main {align-items:center}
+.topbar .nav-tools {flex-wrap:nowrap}
+.topbar .site-link {padding-inline:.3rem}
+@media (max-width:80rem) { .topbar .nav-main {align-items:stretch} }
+@media (max-width:43rem) { .topbar .wrap {flex-wrap:nowrap} }
+@media print { .ver-badge {display:none} }
 </style>
 </head>
 <body>
-<div class="ver-badge" data-app-version style="width:max-content">v1.26.0</div>
+<div class="ver-badge" data-app-version style="width:max-content">v1.27.0</div>
 <a class="skip-link" href="#main" data-i="skip">Skip to content</a>
 <header class="topbar"><div class="wrap">
-<a class="brand" href="../PROJECT_OVERVIEW.html" id="brand" aria-label="HomenS.AI JobPilot"><svg class="brand-mark" focusable="false" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 13.0 L48.1 13.1 L46.1 13.2 L44.2 13.5 L42.3 13.8 L42.2 21.0 L40.7 21.5 L39.2 22.0 L37.8 22.6 L36.4 23.3 L31.5 18.0 L29.8 19.0 L28.3 20.1 L26.7 21.2 L25.2 22.5 L28.8 28.8 L27.7 29.9 L26.7 31.1 L25.7 32.4 L24.8 33.7 L18.0 31.5 L17.0 33.2 L16.2 35.0 L15.5 36.7 L14.8 38.6 L21.0 42.2 L20.7 43.8 L20.4 45.3 L20.2 46.9 L20.0 48.4 L13.0 50.0 L13.1 51.9 L13.2 53.9 L13.5 55.8 L13.8 57.7 L21.0 57.8 L21.5 59.3 L22.0 60.8 L22.6 62.2 L23.3 63.6 L18.0 68.5 L19.0 70.2 L20.1 71.7 L21.2 73.3 L22.5 74.8 L28.8 71.2 L29.9 72.3 L31.1 73.3 L32.4 74.3 L33.7 75.2 L31.5 82.0 L33.2 83.0 L35.0 83.8 L36.7 84.5 L38.6 85.2 L42.2 79.0 L43.8 79.3 L45.3 79.6 L46.9 79.8 L48.4 80.0 L50.0 87.0 Z" fill="#c9a24a"/><path d="M50 20 A30 30 0 0 1 50 80" fill="none" stroke="#2bb3c4" stroke-width="5"/><g fill="none" stroke="#2bb3c4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 36 H64 L70 30"/><path d="M50 50 H72"/><path d="M50 64 H62 L68 70"/></g><g fill="#2bb3c4"><circle cx="71" cy="29" r="4"/><circle cx="74" cy="50" r="4"/><circle cx="69" cy="71" r="4"/></g><circle cx="50" cy="50" r="9" fill="currentColor"/><circle cx="50" cy="50" r="3.5" fill="#c9a24a"/></svg><span>HomenS<span class="ai">.AI</span> <span class="sub">JobPilot</span></span></a>
+<a class="brand" href="../PROJECT_OVERVIEW.html" id="brand" aria-label="HomenS.AI JobPilot"><svg class="brand-mark" focusable="false" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 13.0 L48.1 13.1 L46.1 13.2 L44.2 13.5 L42.3 13.8 L42.2 21.0 L40.7 21.5 L39.2 22.0 L37.8 22.6 L36.4 23.3 L31.5 18.0 L29.8 19.0 L28.3 20.1 L26.7 21.2 L25.2 22.5 L28.8 28.8 L27.7 29.9 L26.7 31.1 L25.7 32.4 L24.8 33.7 L18.0 31.5 L17.0 33.2 L16.2 35.0 L15.5 36.7 L14.8 38.6 L21.0 42.2 L20.7 43.8 L20.4 45.3 L20.2 46.9 L20.0 48.4 L13.0 50.0 L13.1 51.9 L13.2 53.9 L13.5 55.8 L13.8 57.7 L21.0 57.8 L21.5 59.3 L22.0 60.8 L22.6 62.2 L23.3 63.6 L18.0 68.5 L19.0 70.2 L20.1 71.7 L21.2 73.3 L22.5 74.8 L28.8 71.2 L29.9 72.3 L31.1 73.3 L32.4 74.3 L33.7 75.2 L31.5 82.0 L33.2 83.0 L35.0 83.8 L36.7 84.5 L38.6 85.2 L42.2 79.0 L43.8 79.3 L45.3 79.6 L46.9 79.8 L48.4 80.0 L50.0 87.0 Z" fill="#c9a24a"/><path d="M50 20 A30 30 0 0 1 50 80" fill="none" stroke="#2bb3c4" stroke-width="5"/><g fill="none" stroke="#2bb3c4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 36 H64 L70 30"/><path d="M50 50 H72"/><path d="M50 64 H62 L68 70"/></g><g fill="#2bb3c4"><circle cx="71" cy="29" r="4"/><circle cx="74" cy="50" r="4"/><circle cx="69" cy="71" r="4"/></g><circle cx="50" cy="50" r="9" fill="currentColor"/><circle cx="50" cy="50" r="3.5" fill="#c9a24a"/></svg><span class="brand-word">HomenS<span class="ai">.AI</span> <span class="sub">JobPilot</span></span></a>
 <nav class="nav-main" id="demo-nav" aria-label="Project pages" hidden></nav>
-<div class="tools">
+<div class="tools nav-tools">
+<a class="jp-start" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15 6 12Q10 3 21 3q0 11-9 15l-3-3M6 12H2l4-5 5-1m1 12v4l5-4 1-5M6 17l-3 4 4-2"/><circle cx="15" cy="9" r="2"/></svg><span>Первый запуск</span></a>
+<a class="nav-link site-link" href="https://homensai.com/" rel="me noopener">homensai.com</a>
 <span class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button><button type="button" data-lang="de" aria-pressed="false">DE</button><button type="button" data-lang="uk" aria-pressed="false">UK</button></span>
-<button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="demo-nav" aria-label="Menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <button class="icon-btn" id="theme-btn" type="button" aria-label="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="demo-nav" aria-label="Menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 </div></header>
 
@@ -1274,9 +1294,17 @@ td.time { font-family:var(--mono); white-space:nowrap; color:var(--muted); } td 
   }
   function buildNav() {
     var nav = document.getElementById("demo-nav"), mb = document.getElementById("menu-btn"), root = packageRoot();
+    var start=document.querySelector(".jp-start");
+    var names={en:["Get started","Open prompts"],ru:["Первый запуск","Открыть промпты"],de:["Erste Schritte","Prompts öffnen"],uk:["Перший запуск","Відкрити промпти"]};
+    start.hidden=root===null;
+    document.querySelector(".site-link").hidden=root===null;
     nav.textContent = "";
     if (root === null) { nav.hidden = true; mb.hidden = true; return; }
     var dir = lang === "en" ? root : root + "docs/" + lang + "/";
+    start.href=dir+"prompts.html";
+    start.querySelector("span").textContent=names[lang][0];
+    start.title=names[lang][1];
+    start.setAttribute("aria-label",names[lang].join(" — "));
     NAV[lang].forEach(function (label, i) {
       var a = el("a", "nav-link", null);
       a.href = NAV_PAGES[i] ? dir + NAV_PAGES[i] : "index.html?lang=" + lang;

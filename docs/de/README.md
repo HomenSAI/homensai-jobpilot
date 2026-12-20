@@ -1,5 +1,7 @@
 Deutsche Fassung. Maßgeblich ist die englische Fassung (Datei im Hauptverzeichnis).
 
+**[Prompts öffnen](https://homensai.github.io/homensai-jobpilot/docs/de/prompts.html)** · [Erste Schritte](prompts.html)
+
 # HomenS.AI JobPilot
 
 [English](../../README.md) | [Русский](../ru/README.md) | [Deutsch](README.md) | [Українська](../uk/README.md)

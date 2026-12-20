@@ -2,6 +2,7 @@
 
 Kurze Zusammenfassung jeder Veröffentlichung in einfachen Worten. Technische Einzelheiten stehen in CHANGELOG.md. Eine Zeile pro Veröffentlichung: `- Version | Datum | Text`.
 
+- 1.27.0 | 20. Dezember 2026 | Prompts in vier Sprachen und einheitliche Navigation in der Statistik.
 - 1.26.0 | 20. Dezember 2026 | Neue Startschaltfläche und Gmail-Planung an Werktagen.
 - 1.25.0 | 20. Dezember 2026 | Russische Prompt-Seite, getrennte Monatsfreigabe und Profilprüfung in der Statistik.
 - 1.24.2 | 12. Oktober 2026 | Die Statistikseite lehnt widersprüchliche Daten ab (unmögliche Daten, künftige Tatsachen, falsche Archivlinks), und eine Veröffentlichung verwendet immer den Commit, der die Datenschutzprüfung bestanden hat.

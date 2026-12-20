@@ -1,6 +1,6 @@
 # HomenS.AI JobPilot
 
-**[Открыть промпты в браузере](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html)** · [Локальная версия](docs/ru/prompts.html) — откройте страницу из распакованной папки проекта.
+**[Open prompts](https://homensai.github.io/homensai-jobpilot/prompts.html)** · [Get started](prompts.html)
 
 [English](README.md) | [Русский](docs/ru/README.md) | [Deutsch](docs/de/README.md) | [Українська](docs/uk/README.md)
 

@@ -22,7 +22,7 @@ def log(*args):
 
 files=set(subprocess.check_output(["git","ls-files","-z"]).decode().strip("\0").split("\0"))
 files.update(["dev/offline-browser.cjs","dev/offline-audit.py","dev/offline-flow.py",
-              "dev/offline-projection.py","dev/AUDIT-MATRIX.ru.md","dev/AUDIT.ru.md","docs/ru/prompts.html"])
+              "dev/offline-projection.py","dev/AUDIT-MATRIX.ru.md","dev/AUDIT.ru.md","docs/ru/prompts.html","prompts.html","docs/de/prompts.html","docs/uk/prompts.html"])
 def scenario_ids(f):
     return re.findall(r"^\| (?!ID )([A-Z0-9-]+) \|",read(f),re.M)
 ids=scenario_ids("ACCEPTANCE_TESTS.md")

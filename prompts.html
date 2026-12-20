@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started · HomenS.AI JobPilot</title>
+<style>
+@font-face{font-family:Plex;src:url(assets/fonts/IBMPlexSans-Regular.woff2)}
+@font-face{font-family:Plex;src:url(assets/fonts/IBMPlexSans-Bold.woff2);font-weight:bold}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f7;color:#172e40;font:17px/1.5 Plex,system-ui,sans-serif}
+main{width:min(820px,92%);margin:30px auto}
+header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#00665f;text-underline-offset:4px}
+header b{font-size:20px} header span{color:#007268}
+article{margin:26px 0 34px;border-radius:22px;background:#102e40;color:white;padding:clamp(18px,4vw,36px);box-shadow:0 12px 30px #18354817}
+h1{font-size:clamp(29px,5vw,41px);line-height:1.12;margin:12px 0}
+h2{font-size:23px;margin-bottom:12px}
+small{color:#84e6ce;letter-spacing:.1em;font-weight:bold}
+ol{padding-left:24px}li{margin:6px 0}li::marker{color:#87e8d0;font-weight:bold}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;border-radius:12px;padding:16px;background:#f1f5f7;color:#193347;margin:12px 0}
+article pre{background:#fff}
+button{display:none;cursor:pointer;background:#095954;color:white;border:0;border-radius:10px;min-height:48px;padding:12px 20px;font:bold 17px Plex,system-ui}
+.js button{display:inline-block}article button{background:#91f0d7;color:#102e40}
+button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #d49724;outline-offset:3px}
+output{font-size:15px;flex:1 1 165px}
+details{background:white;border:1px solid #d4dfe2;border-radius:14px;padding:0 18px;margin:9px 0}
+details[open]{padding-bottom:18px}
+summary{padding:16px 0;cursor:pointer;font-weight:bold}summary::marker{color:#007268}
+footer{font-size:14px;margin:26px 0;color:#435970}
+@media(max-width:500px){main{margin:15px auto}button{width:100%}pre{padding:12px}output:empty{display:none}}
+nav{display:flex;border:1px solid #b8cbd3;border-radius:22px;overflow:hidden}nav a{font-size:14px;text-decoration:none;padding:7px 12px;color:#213b50}nav a:hover{background:#d3e4eb}nav a[aria-current]{background:#102e40;color:white}nav a:focus-visible{outline-offset:-3px}details{scroll-margin:12px}summary{overflow-wrap:anywhere}</style>
+</head>
+<body><main>
+<header><b>HomenS<span>.AI</span> JobPilot</b><a href="overview_install.html">How do I open the project?</a><nav aria-label="Language"><a lang="en" hreflang="en" href="prompts.html" aria-current="page">EN</a><a lang="ru" hreflang="ru" href="docs/ru/prompts.html">RU</a><a lang="de" hreflang="de" href="docs/de/prompts.html">DE</a><a lang="uk" hreflang="uk" href="docs/uk/prompts.html">UK</a></nav></header>
+<article>
+<small>GET STARTED</small>
+<h1>Start with one message</h1>
+<ol><li>Open the extracted JobPilot folder in Codex.</li><li>Copy the text below and paste it into the agent chat.</li><li>Press Enter and answer one question at a time. You can ignore the other prompts for now.</li></ol>
+<pre tabindex="0">Help me get started with JobPilot. Use plain English and ask one question at a time. If I am unsure, suggest one simple option and ask whether it suits me. Show the working folder first. If it does not contain JobPilot’s AGENTS.md, explain how to open the right folder and stop. Read AGENTS.md, TODO_FOR_AI.md and OPERATING_REQUIREMENTS.md. Check Local_Data/workspace.json. If missing, start at A1. Resume unfinished setup from the saved step. If ready, follow Part B within my permissions. Stop on damaged data and preserve originals.
+
+Guide me to my first reviewed application draft. Ask before accessing personal material. Help me confirm my experience, goals, location and document languages. If search is unavailable, ask for a job description. Show suitable jobs, wait for my choice, then prepare a résumé, cover letter and email. Explain where to open them and what to check. Ask whether to prepare the remaining applications. When ready, offer the Gmail scheduling stage in DATA_CONTRACT.md §13.4. Explain approval of the exact batch and calendar in scheduled mode. Save progress after each answer under the project rules. Explain the next step or any missing capability. This message does not authorize mailbox access, background tasks, scheduling or sending.</pre>
+<div class="actions"><button type="button">Copy first prompt</button><output aria-live="polite"></output></div>
+<noscript>Select the message and copy it manually.</noscript>
+</article>
+<h2>If you have already started</h2>
+<details id="resume"><summary>Resume after a break</summary><pre tabindex="0">JobPilot, follow AGENTS.md and TODO_FOR_AI.md. Check the saved stage, journal and unresolved actions. Tell me where I stopped and continue at the first missing step. Do not repeat questions or operations with uncertain outcomes. Reply in English. Do not send or schedule mail.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
+<details id="help"><summary>I am lost</summary><pre tabindex="0">JobPilot, follow AGENTS.md and TODO_FOR_AI.md. In three short lines tell me what is ready, what is missing and where to click next. Change nothing. Reply in English. Do not send or schedule mail.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
+<details id="documents"><summary>Add documents or correct my experience</summary><pre tabindex="0">JobPilot, follow AGENTS.md and TODO_FOR_AI.md. Confirm the person and ask permission to read the selected files. Preserve originals. Ask me to confirm new or conflicting facts individually. Identify outdated drafts. Reply in English. Do not send or schedule mail.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
+<details id="search"><summary>Find jobs nearby</summary><pre tabindex="0">JobPilot, follow AGENTS.md and TODO_FOR_AI.md. Check my preferences. Suggest up to five relevant jobs, nearest first. Show source, verification date, journey, matches and gaps. Remove duplicates. Ask for a link or text if search is unavailable. Reply in English. Do not send or schedule mail.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
+<details id="apply"><summary>Prepare an application</summary><pre tabindex="0">JobPilot, follow AGENTS.md and TODO_FOR_AI.md. Ask which vacancy I chose. Check requirements and contact. Use confirmed facts to prepare a tailored résumé, cover letter and EMAIL_TO_SEND.txt. Show the translation, attachments, paths and outstanding checks. Reply in English. Do not send or schedule mail.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
+<details id="review"><summary>Check before sending</summary><pre tabindex="0">JobPilot, follow AGENTS.md and TODO_FOR_AI.md. Show sender, recipient and source, subject, translation, attachments and date. Compare with the approved version, quota, previous recipients and calendar. List blockers. This is a review only. Reply in English. Do not send or schedule mail.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
+<details id="month"><summary>Plan the month</summary><pre tabindex="0">JobPilot, follow AGENTS.md and TODO_FOR_AI.md. Show my managed applications across profiles, reservations, uncertain attempts and remaining places. Ask about my preferences, then draft a calendar with dates, days off and time zone. Reserve nothing. Reply in English. Do not send or schedule mail.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
+<details id="gmail"><summary>Prepared messages → Gmail · weekdays 08:00–15:00</summary><pre tabindex="0">JobPilot, follow AGENTS.md and TODO_FOR_AI.md. Follow DATA_CONTRACT.md §13.4. Prepare all ready applications for Gmail Scheduled. Confirm the month, account, time zone and daily limit if unknown. Choose Monday to Friday workdays and random local times from 08:00 through 15:00 inclusive. Show dates, times, recipients, messages, translations and attachments. Wait for explicit approval of the exact batch and calendar. This request is not approval. Once approved in scheduled mode, schedule all agreed messages in advance, verify each entry and report totals. Never send now, duplicate messages or change agreed times. Stop on missing attachment support or uncertain results and list what remains.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
+<details id="replies"><summary>Review employer replies</summary><pre tabindex="0">JobPilot, follow AGENTS.md and TODO_FOR_AI.md. Only with prior read permission, verify the account and review every page and thread, including older applications. Otherwise ask for anonymized text. Highlight invitations, deadlines and questions. Separate auto-replies and delivery failures. Draft replies and note any coverage gaps. Reply in English. Do not send or schedule mail.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
+<details id="stats"><summary>Show statistics</summary><pre tabindex="0">JobPilot, follow AGENTS.md and TODO_FOR_AI.md. Ask for the month and build a local report from the journal. Separate verified sends, replies to earlier and current applications, rejections and invitations. Include the update date and dashboard path. Reply in English. Do not send or schedule mail.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
+<details id="backup"><summary>Save or restore my work</summary><pre tabindex="0">JobPilot, follow AGENTS.md and TODO_FOR_AI.md. Ask whether I want a backup or a restore test. Check space and checksums. Restore only to a separate folder without mail access. Compare files and journal, leaving originals intact. Reply in English. Do not send or schedule mail.</pre><div class="actions"><button type="button">Copy prompt</button><output aria-live="polite"></output></div></details>
+<footer><a href="PROJECT_OVERVIEW.html">← Overview</a><span data-app-version>v1.27.0</span><span>© 2026 Serhii Khomenko · HomenS.AI</span></footer>
+</main>
+<script>
+function switchLinks(id){
+ document.querySelectorAll('nav a').forEach(a=>a.hash=id);
+}
+function showSection(){
+ const item=document.getElementById(location.hash.slice(1));
+ if(item?.matches('details')){
+  item.open=true;
+  switchLinks(item.id);
+  item.scrollIntoView();
+ }
+}
+document.querySelectorAll('details').forEach(item=>item.addEventListener('toggle',()=>{
+ const active=item.open?item:document.querySelector('details[open]');
+ switchLinks(active?.id||'');
+}));
+window.addEventListener('hashchange',showSection);
+showSection();
+document.querySelectorAll('button').forEach(button=>{
+ const box=button.closest('article,details'),pre=box.querySelector('pre'),out=box.querySelector('output');
+ button.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(pre.textContent);
+   out.textContent='Copied. Paste into the chat and press Enter.';
+  }catch{
+   pre.focus();
+   const range=document.createRange();range.selectNodeContents(pre);
+   const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+   out.textContent='Text selected. Press Ctrl+C or choose Copy.';
+  }
+ };
+});
+document.documentElement.classList.add('js');
+</script></body></html>

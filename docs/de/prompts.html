@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erste Schritte · HomenS.AI JobPilot</title>
+<style>
+@font-face{font-family:Plex;src:url(../../assets/fonts/IBMPlexSans-Regular.woff2)}
+@font-face{font-family:Plex;src:url(../../assets/fonts/IBMPlexSans-Bold.woff2);font-weight:bold}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f7;color:#172e40;font:17px/1.5 Plex,system-ui,sans-serif}
+main{width:min(820px,92%);margin:30px auto}
+header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#00665f;text-underline-offset:4px}
+header b{font-size:20px} header span{color:#007268}
+article{margin:26px 0 34px;border-radius:22px;background:#102e40;color:white;padding:clamp(18px,4vw,36px);box-shadow:0 12px 30px #18354817}
+h1{font-size:clamp(29px,5vw,41px);line-height:1.12;margin:12px 0}
+h2{font-size:23px;margin-bottom:12px}
+small{color:#84e6ce;letter-spacing:.1em;font-weight:bold}
+ol{padding-left:24px}li{margin:6px 0}li::marker{color:#87e8d0;font-weight:bold}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;border-radius:12px;padding:16px;background:#f1f5f7;color:#193347;margin:12px 0}
+article pre{background:#fff}
+button{display:none;cursor:pointer;background:#095954;color:white;border:0;border-radius:10px;min-height:48px;padding:12px 20px;font:bold 17px Plex,system-ui}
+.js button{display:inline-block}article button{background:#91f0d7;color:#102e40}
+button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #d49724;outline-offset:3px}
+output{font-size:15px;flex:1 1 165px}
+details{background:white;border:1px solid #d4dfe2;border-radius:14px;padding:0 18px;margin:9px 0}
+details[open]{padding-bottom:18px}
+summary{padding:16px 0;cursor:pointer;font-weight:bold}summary::marker{color:#007268}
+footer{font-size:14px;margin:26px 0;color:#435970}
+@media(max-width:500px){main{margin:15px auto}button{width:100%}pre{padding:12px}output:empty{display:none}}
+nav{display:flex;border:1px solid #b8cbd3;border-radius:22px;overflow:hidden}nav a{font-size:14px;text-decoration:none;padding:7px 12px;color:#213b50}nav a:hover{background:#d3e4eb}nav a[aria-current]{background:#102e40;color:white}nav a:focus-visible{outline-offset:-3px}details{scroll-margin:12px}summary{overflow-wrap:anywhere}</style>
+</head>
+<body><main>
+<header><b>HomenS<span>.AI</span> JobPilot</b><a href="overview_install.html">Wie öffne ich das Projekt?</a><nav aria-label="Sprache"><a lang="en" hreflang="en" href="../../prompts.html">EN</a><a lang="ru" hreflang="ru" href="../ru/prompts.html">RU</a><a lang="de" hreflang="de" href="prompts.html" aria-current="page">DE</a><a lang="uk" hreflang="uk" href="../uk/prompts.html">UK</a></nav></header>
+<article>
+<small>ERSTE SCHRITTE</small>
+<h1>Mit einer Nachricht starten</h1>
+<ol><li>Öffnen Sie den entpackten JobPilot-Ordner in Codex.</li><li>Kopieren Sie den Text unten in den Chat mit dem KI-Assistenten.</li><li>Drücken Sie die Eingabetaste und beantworten Sie die Fragen. Weitere Prompts brauchen Sie vorerst nicht.</li></ol>
+<pre tabindex="0">Hilf mir beim Einstieg in JobPilot. Sprich einfaches Deutsch und stelle jeweils nur eine Frage. Wenn ich unsicher bin, schlage eine einfache Möglichkeit vor und frage, ob sie passt. Zeige zuerst den Arbeitsordner. Fehlt dort die AGENTS.md von JobPilot, erkläre, wie ich den richtigen Ordner öffne, und halte an. Lies AGENTS.md, TODO_FOR_AI.md und OPERATING_REQUIREMENTS.md. Prüfe Local_Data/workspace.json. Fehlt die Datei, beginne mit A1. Setze eine unterbrochene Einrichtung am gespeicherten Schritt fort. Ist alles bereit, folge Teil B im Rahmen meiner Berechtigungen. Stoppe bei beschädigten Daten und bewahre die Originale.
+
+Begleite mich bis zum ersten geprüften Bewerbungsentwurf. Frage vor dem Zugriff auf persönliche Unterlagen. Kläre Erfahrung, Ziele, Suchgebiet und Dokumentensprachen. Falls keine Suche möglich ist, bitte mich um den Anzeigentext. Zeige passende Stellen und warte auf meine Wahl. Erstelle Lebenslauf, Anschreiben und E-Mail. Erkläre, wo ich sie finde und was ich prüfen soll. Frage, ob du weitere Bewerbungen vorbereiten sollst. Biete danach die Gmail-Planung nach DATA_CONTRACT.md §13.4 an. Erkläre, wie ich im Planungsmodus alle konkreten Nachrichten und Termine zusammen freigebe. Speichere den Fortschritt nach jeder Antwort gemäß den Projektregeln. Nenne den nächsten Schritt und mögliche Hindernisse. Diese Nachricht erlaubt weder Postfachzugriff noch Hintergrundaufgaben, Terminierung oder Versand.</pre>
+<div class="actions"><button type="button">Ersten Prompt kopieren</button><output aria-live="polite"></output></div>
+<noscript>Markieren und kopieren Sie den Text von Hand.</noscript>
+</article>
+<h2>Wenn Sie schon angefangen haben</h2>
+<details id="resume"><summary>Nach einer Pause fortsetzen</summary><pre tabindex="0">JobPilot, beachte AGENTS.md und TODO_FOR_AI.md. Prüfe den letzten Schritt, das Journal und offene Vorgänge. Zeige mir den Stand und mache beim ersten fehlenden Schritt weiter. Wiederhole keine Fragen und keine Vorgänge mit unklarem Ausgang. Antworte auf Deutsch. Keine E-Mails senden oder terminieren.</pre><div class="actions"><button type="button">Prompt kopieren</button><output aria-live="polite"></output></div></details>
+<details id="help"><summary>Ich komme nicht weiter</summary><pre tabindex="0">JobPilot, beachte AGENTS.md und TODO_FOR_AI.md. Erkläre in drei kurzen Zeilen, was fertig ist, was fehlt und wo ich jetzt klicken soll. Ändere nichts. Antworte auf Deutsch. Keine E-Mails senden oder terminieren.</pre><div class="actions"><button type="button">Prompt kopieren</button><output aria-live="polite"></output></div></details>
+<details id="documents"><summary>Unterlagen ergänzen oder Angaben korrigieren</summary><pre tabindex="0">JobPilot, beachte AGENTS.md und TODO_FOR_AI.md. Kläre, um wen es geht, und frage vor dem Lesen ausgewählter Dateien um Erlaubnis. Erhalte die Originale. Lass mich neue und widersprüchliche Angaben einzeln bestätigen. Nenne veraltete Entwürfe. Antworte auf Deutsch. Keine E-Mails senden oder terminieren.</pre><div class="actions"><button type="button">Prompt kopieren</button><output aria-live="polite"></output></div></details>
+<details id="search"><summary>Stellen in der Nähe finden</summary><pre tabindex="0">JobPilot, beachte AGENTS.md und TODO_FOR_AI.md. Prüfe meine Wünsche. Zeige bis zu fünf passende Stellen, die nächste zuerst. Nenne Quelle, Prüfdatum, Fahrtweg, passende Kenntnisse und Lücken. Entferne Dubletten. Ohne Suche bitte um Link oder Text. Antworte auf Deutsch. Keine E-Mails senden oder terminieren.</pre><div class="actions"><button type="button">Prompt kopieren</button><output aria-live="polite"></output></div></details>
+<details id="apply"><summary>Bewerbung vorbereiten</summary><pre tabindex="0">JobPilot, beachte AGENTS.md und TODO_FOR_AI.md. Frage nach meiner Stellenwahl. Prüfe Anforderungen und Kontakt. Erstelle aus bestätigten Angaben einen passenden Lebenslauf, ein Anschreiben und EMAIL_TO_SEND.txt. Zeige Übersetzung, Anlagen, Dateipfade und offene Prüfungen. Antworte auf Deutsch. Keine E-Mails senden oder terminieren.</pre><div class="actions"><button type="button">Prompt kopieren</button><output aria-live="polite"></output></div></details>
+<details id="review"><summary>Vor dem Versand prüfen</summary><pre tabindex="0">JobPilot, beachte AGENTS.md und TODO_FOR_AI.md. Zeige Absender, Empfänger und Quelle, Betreff, Übersetzung, Anlagen und Datum. Prüfe die freigegebene Fassung, das Kontingent, wiederholte Adressen und Termine. Nenne Hindernisse. Dies ist nur eine Prüfung. Antworte auf Deutsch. Keine E-Mails senden oder terminieren.</pre><div class="actions"><button type="button">Prompt kopieren</button><output aria-live="polite"></output></div></details>
+<details id="month"><summary>Monat planen</summary><pre tabindex="0">JobPilot, beachte AGENTS.md und TODO_FOR_AI.md. Zeige meine JobPilot-Bewerbungen aller Profile, Reservierungen, ungeklärte Versuche und freie Plätze. Frage nach meinen Wünschen. Erstelle danach einen Entwurf mit Terminen, freien Tagen und Zeitzone. Reserviere nichts. Antworte auf Deutsch. Keine E-Mails senden oder terminieren.</pre><div class="actions"><button type="button">Prompt kopieren</button><output aria-live="polite"></output></div></details>
+<details id="gmail"><summary>Vorbereitete Nachrichten → Gmail · Mo–Fr 08:00–15:00</summary><pre tabindex="0">JobPilot, beachte AGENTS.md und TODO_FOR_AI.md. Beachte DATA_CONTRACT.md §13.4. Bereite alle fertigen Bewerbungen für Gmail „Geplant“ vor. Kläre bei Bedarf Monat, Konto, Zeitzone und Tageslimit. Wähle Arbeitstage von Montag bis Freitag und zufällige Ortszeiten von 08:00 bis einschließlich 15:00 Uhr. Zeige Termine, Empfänger, Texte, Übersetzungen und Anhänge. Warte auf meine ausdrückliche Freigabe der konkreten Nachrichten und Termine. Dieser Auftrag ist keine Freigabe. Plane nach Freigabe im Planungsmodus alle bestätigten Nachrichten vorab, prüfe jeden Eintrag und fasse das Ergebnis zusammen. Nie sofort senden, doppelt einplanen oder vereinbarte Zeiten ändern. Bei fehlender Anhangsfunktion oder unklarem Ergebnis anhalten und offene Punkte nennen.</pre><div class="actions"><button type="button">Prompt kopieren</button><output aria-live="polite"></output></div></details>
+<details id="replies"><summary>Antworten der Arbeitgeber prüfen</summary><pre tabindex="0">JobPilot, beachte AGENTS.md und TODO_FOR_AI.md. Nur mit bestehender Leseberechtigung das gewählte Konto prüfen und alle Seiten und Gesprächsverläufe einschließlich älterer Bewerbungen lesen. Sonst um anonymisierten Text bitten. Einladungen, Fristen und Fragen hervorheben. Automatische Antworten und Zustellfehler trennen. Antworten entwerfen und Prüflücken nennen. Antworte auf Deutsch. Keine E-Mails senden oder terminieren.</pre><div class="actions"><button type="button">Prompt kopieren</button><output aria-live="polite"></output></div></details>
+<details id="stats"><summary>Statistik anzeigen</summary><pre tabindex="0">JobPilot, beachte AGENTS.md und TODO_FOR_AI.md. Frage nach dem Monat. Erstelle einen lokalen Bericht aus dem Journal. Zeige bestätigte Sendungen, Antworten auf alte und neue Bewerbungen, Absagen und Einladungen getrennt. Nenne Stand und Pfad zur Statistik. Antworte auf Deutsch. Keine E-Mails senden oder terminieren.</pre><div class="actions"><button type="button">Prompt kopieren</button><output aria-live="polite"></output></div></details>
+<details id="backup"><summary>Arbeit sichern oder wiederherstellen</summary><pre tabindex="0">JobPilot, beachte AGENTS.md und TODO_FOR_AI.md. Kläre, ob ich eine Sicherung oder einen Wiederherstellungstest möchte. Prüfe Speicherplatz und Prüfsummen. Stelle nur in einem separaten Ordner ohne Postfachzugriff wieder her. Vergleiche Journal und Dateien. Originale erhalten. Antworte auf Deutsch. Keine E-Mails senden oder terminieren.</pre><div class="actions"><button type="button">Prompt kopieren</button><output aria-live="polite"></output></div></details>
+<footer><a href="PROJECT_OVERVIEW.html">← Zur Übersicht</a><span data-app-version>v1.27.0</span><span>© 2026 Serhii Khomenko · HomenS.AI</span></footer>
+</main>
+<script>
+function switchLinks(id){
+ document.querySelectorAll('nav a').forEach(a=>a.hash=id);
+}
+function showSection(){
+ const item=document.getElementById(location.hash.slice(1));
+ if(item?.matches('details')){
+  item.open=true;
+  switchLinks(item.id);
+  item.scrollIntoView();
+ }
+}
+document.querySelectorAll('details').forEach(item=>item.addEventListener('toggle',()=>{
+ const active=item.open?item:document.querySelector('details[open]');
+ switchLinks(active?.id||'');
+}));
+window.addEventListener('hashchange',showSection);
+showSection();
+document.querySelectorAll('button').forEach(button=>{
+ const box=button.closest('article,details'),pre=box.querySelector('pre'),out=box.querySelector('output');
+ button.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(pre.textContent);
+   out.textContent='Kopiert. Im Chat einfügen und die Eingabetaste drücken.';
+  }catch{
+   pre.focus();
+   const range=document.createRange();range.selectNodeContents(pre);
+   const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+   out.textContent='Text markiert. Strg+C drücken oder „Kopieren“ wählen.';
+  }
+ };
+});
+document.documentElement.classList.add('js');
+</script></body></html>

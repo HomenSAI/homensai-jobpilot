@@ -6,6 +6,18 @@
 
 Правила: `MAJOR.MINOR.PATCH`. MAJOR меняется, когда формат данных или правила изменились так, что старые данные не подходят. MINOR — новая функция или новая часть документации. PATCH — исправление или правка формулировок без новых возможностей. Каждое изменение в `main` добавляет строку сюда; номер повышается при выпуске. Каждый выпуск получает git-тег `vX.Y.Z`. **Правило языков (с версии 1.22.0, для всех репозиториев HomenS.AI):** каждая запись пишется сначала по-английски, а прямо под ней — тот же текст по-русски (блок `**English.**`, затем блок `**Русский.**`, у каждого свой список). Описание релиза на GitHub берётся из этого раздела, поэтому каждый релиз читается сначала по-английски, ниже по-русски. Одна и та же двуязычная запись есть в `CHANGELOG.md` и `docs/ru/CHANGELOG.md`. Записи до 1.22.0 остаются как были.
 
+## 1.27.0 — 20 December 2026
+
+**English.**
+
+- Open the prompt guide in [English](https://homensai.github.io/homensai-jobpilot/prompts.html), [Русский](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html), [Deutsch](https://homensai.github.io/homensai-jobpilot/docs/de/prompts.html) or [Українська](https://homensai.github.io/homensai-jobpilot/docs/uk/prompts.html). Each language has 12 ready-to-copy prompts. Switching languages preserves the current section.
+- The statistics header now matches the project pages. The rocket follows the selected language. Verified offline in Edge. The agent follows written prompts, and no mail is sent by these pages.
+
+**Русский.**
+
+- [Первый запуск](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html) доступен на русском, украинском, немецком и английском языках. В каждом разделе 12 промптов. При смене языка текущая команда остаётся открытой.
+- Верхнее меню статистики выровнено с остальными страницами. Кнопка с ракетой открывает промпты на выбранном языке. Проверено в Edge без подключения к почте. Задания выполняет ИИ-агент по промптам.
+
 ## 1.26.0 — 20 December 2026
 
 **English.**

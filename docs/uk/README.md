@@ -1,5 +1,7 @@
 Українська редакція. Авторитетним є англійський текст у кореневій папці.
 
+**[Відкрити промпти](https://homensai.github.io/homensai-jobpilot/docs/uk/prompts.html)** · [Перший запуск](prompts.html)
+
 # HomenS.AI JobPilot
 
 [English](../../README.md) | [Русский](../ru/README.md) | [Deutsch](../de/README.md) | [Українська](README.md)

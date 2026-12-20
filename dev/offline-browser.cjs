@@ -2,6 +2,14 @@
 const {chromium}=require('playwright'), fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url'), assert=require('node:assert/strict');
 (async()=>{
+ const suite=process.argv[2];
+ if(!suite){
+  for(const name of ['guide','languages','statistics']){
+   require('node:child_process').execFileSync(process.execPath,[__filename,name],{stdio:'inherit',timeout:90000});
+  }
+  return;
+ }
+ assert(['guide','languages','statistics'].includes(suite));
  const b=await chromium.launch({channel:'msedge',headless:true,args:['--disable-background-networking']});
  const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'jp-test-'));
  try{
@@ -15,9 +23,10 @@ const {pathToFileURL}=require('node:url'), assert=require('node:assert/strict');
  await c.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{if(window.deny)throw Error();window.copied=t}}}));
  const open=(f,q='')=>p.goto(pathToFileURL(path.resolve(f)).href+q);
  const visible=s=>p.locator(s).isVisible(),text=s=>p.locator(s).innerText();
+ if(suite==='guide'){
  for(const w of [360,1280]){
   await p.setViewportSize({width:w,height:820});
-  await open('index.html');await p.locator('a[href="docs/ru/prompts.html"]').first().click();
+  await open('index.html','#ru');await p.click('.jp-start');
   await p.waitForURL('**/prompts.html');
   for(const item of await p.locator('article,details').all()){
    if(await item.locator('summary').count())await item.locator('summary').click();
@@ -58,7 +67,49 @@ const {pathToFileURL}=require('node:url'), assert=require('node:assert/strict');
  await open('docs/ru/prompts.html','#gmail');
  await p.locator('#gmail pre').waitFor({state:'visible'});assert.match(await text('#gmail pre'),/08:00 до 15:00/);
  console.log('Rocket and weekday prompt PASS');
+ }
  const dash='dashboard_template/index.html';
+ if(suite==='languages'){
+ for(const lang of ['en','de','uk','ru']){
+  const base=lang==='en'?'':'docs/'+lang+'/';
+  await open(base+'overview_author.html');
+  await p.click('.jp-start');await p.waitForURL('**/prompts.html');
+  assert.equal(await p.getAttribute('html','lang'),lang);
+  assert.equal(await p.locator('pre').count(),12);
+  for(const item of await p.locator('article,details').all()){
+   if(await item.locator('summary').count())await item.locator('summary').click();
+   await item.locator('button').click();
+   assert.equal(await p.evaluate(()=>window.copied),await item.locator('pre').textContent());
+  }
+  await open(base+'prompts.html','#gmail');
+  await p.locator('nav a[lang="ru"]').click();
+  await p.locator('#gmail pre').waitFor({state:'visible'});
+  assert.equal(await p.getAttribute('html','lang'),'ru');
+ }
+ console.log('48 prompts and language switching PASS');
+ await open('index.html');
+ for(const lang of ['ru','uk','de','en']){
+  await p.click('.langs a[lang="'+lang+'"]');
+  await p.locator('.jp-start[lang="'+lang+'"]').waitFor();
+  assert.equal(await p.getAttribute('.jp-start','href'),(lang==='en'?'':'docs/'+lang+'/')+'prompts.html');
+ }
+ await open(dash);
+ for(const lang of ['ru','uk','de','en']){
+  await p.click('[data-lang="'+lang+'"]');
+  const target=(lang==='en'?'../':'../docs/'+lang+'/')+'prompts.html';
+  assert.equal(await p.getAttribute('.jp-start','href'),target);
+  for(const width of [320,360,375,465,690,1280,1281,1441,1536,1601,1920]){
+   await p.setViewportSize({width,height:820});
+   assert(await p.evaluate(()=>{
+    const bar=document.querySelector('.topbar .wrap'),nav=bar.querySelector('nav');
+    return bar.scrollWidth<=bar.clientWidth+1 && nav.scrollWidth<=nav.clientWidth+1 &&
+      bar.getBoundingClientRect().top===0 && bar.offsetHeight<=72;
+   }),lang+' '+width);
+  }
+ }
+ console.log('Index, dashboard languages and header sizes PASS');
+ }
+ if(suite==='statistics'){
  for(const lang of ['ru','uk','de','en']){
   await open(dash,'?lang='+lang);assert.equal(await p.getAttribute('html','lang'),lang);
   assert(!await visible('#err'));assert.match(await text('#count'),/36/);
@@ -131,6 +182,7 @@ const {pathToFileURL}=require('node:url'), assert=require('node:assert/strict');
   if(folder==='other')assert((await text('#err')).includes('FIELD-profile_id'));
   else assert.match(await text('#count'),/36/);
  }
- assert.deepEqual(errors,[]);assert.deepEqual(net,[]);console.log('PASS offline');
- }finally{await b.close();fs.rmSync(dir,{recursive:true,force:true})}
-})().catch(e=>{console.error(e);process.exitCode=1});
+ }
+ assert.deepEqual(errors,[]);assert.deepEqual(net,[]);
+ }finally{await b.close();console.log('Edge closed');await fs.promises.rm(dir,{recursive:true,force:true,maxRetries:3})}
+})().then(()=>console.log('PASS offline'),e=>{console.error(e);process.exitCode=1});

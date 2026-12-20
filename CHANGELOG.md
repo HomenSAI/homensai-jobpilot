@@ -6,6 +6,18 @@ The project version is in the file [VERSION](VERSION). The project is an AI-agen
 
 Rules: `MAJOR.MINOR.PATCH`. MAJOR changes when data formats or rules change so that old data no longer fits. MINOR is a new feature or a new part of the documentation. PATCH is a fix or a wording change without new capabilities. Every change to `main` adds a line here; the number is raised when a release is made. Each release gets a git tag `vX.Y.Z`. **Language rule (from 1.22.0, for all HomenS.AI repositories):** every entry is written in English first, and the same text in Russian directly below it (`**English.**` block, then `**Русский.**` block, each with its own bullet list). The GitHub release notes are taken from this section, so every release reads English first, Russian below. The same bilingual entry appears in `CHANGELOG.md` and `docs/ru/CHANGELOG.md`. Entries before 1.22.0 are kept as they were written.
 
+## 1.27.0 — 20 December 2026
+
+**English.**
+
+- Open the prompt guide in [English](https://homensai.github.io/homensai-jobpilot/prompts.html), [Русский](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html), [Deutsch](https://homensai.github.io/homensai-jobpilot/docs/de/prompts.html) or [Українська](https://homensai.github.io/homensai-jobpilot/docs/uk/prompts.html). Each language has 12 ready-to-copy prompts. Switching languages preserves the current section.
+- The statistics header now matches the project pages. The rocket follows the selected language. Verified offline in Edge. The agent follows written prompts, and no mail is sent by these pages.
+
+**Русский.**
+
+- [Первый запуск](https://homensai.github.io/homensai-jobpilot/docs/ru/prompts.html) доступен на русском, украинском, немецком и английском языках. В каждом разделе 12 промптов. При смене языка текущая команда остаётся открытой.
+- Верхнее меню статистики выровнено с остальными страницами. Кнопка с ракетой открывает промпты на выбранном языке. Проверено в Edge без подключения к почте. Задания выполняет ИИ-агент по промптам.
+
 ## 1.26.0 — 20 December 2026
 
 **English.**

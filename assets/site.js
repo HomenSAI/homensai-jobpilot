@@ -4,6 +4,24 @@
 (function () {
   var root = document.documentElement;
 
+  if (document.querySelector('.langs a[href="index.html#ru"]')) {
+    function indexLanguage() {
+      const langs={en:['Get started','Open prompts'],ru:['Первый запуск','Открыть промпты'],de:['Erste Schritte','Prompts öffnen'],uk:['Перший запуск','Відкрити промпти']};
+      const lang=Object.hasOwn(langs,location.hash.slice(1))?location.hash.slice(1):'en';
+      const link=document.querySelector('.jp-start');
+      link.lang=lang;
+      link.href=(lang==='en'?'':'docs/'+lang+'/')+'prompts.html';
+      link.querySelector('span').textContent=langs[lang][0];
+      link.title=langs[lang][1];
+      link.setAttribute('aria-label',langs[lang].join(' — '));
+      document.querySelectorAll('.langs a').forEach(a=>{
+        a.classList.toggle('on',a.lang===lang);
+        a.setAttribute('aria-current',String(a.lang===lang));
+      });
+    }
+    window.addEventListener('hashchange',indexLanguage);
+    indexLanguage();
+  }
   var menuBtn = document.getElementById("menu-btn");
   var nav = document.getElementById("site-nav");
   if (menuBtn && nav) {

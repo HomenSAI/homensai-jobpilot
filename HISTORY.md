@@ -2,6 +2,7 @@
 
 Short summary of every release in plain words. Technical details are in CHANGELOG.md. One line per release: `- version | date | text`.
 
+- 1.27.0 | 20 December 2026 | Prompt guide in four languages and a consistent dashboard header.
 - 1.26.0 | 20 December 2026 | New start button and approved weekday scheduling for Gmail.
 - 1.25.0 | 20 December 2026 | New Russian prompt page, clearer monthly approvals and profile checks in statistics.
 - 1.24.2 | 12 October 2026 | The statistics page refuses inconsistent data (impossible dates, future facts, wrong archive links), and a release always uses the commit that passed the privacy check.
