@@ -3,7 +3,7 @@
      Readiness page template. Static and read-only: no script, no network request, no mail, no journal writes.
      The AI agent sets <html lang> to the person's interface language (en, ru, de or uk) and fills the double-brace placeholders listed below from its verified
      setup-state file. Every visible label exists in en, ru, de and uk; the page shows only the chosen language (spans with classes l-en, l-ru, l-de, l-uk).
-     Placeholders (see the agent notes for the value rules):
+     Placeholders (the value rules are in this list and in DATA_CONTRACT.md section 10):
        {{READY_LABEL}}  "42%" or "—" (not determined)          {{READY_PERCENT}}  whole number 0-100 (floor, never rounded up), or 0
        {{NEEDLE_DEGREES}}  -90 + 1.8 x READY_PERCENT (-90 when not determined)   {{GAUGE_DASH}}  same number as READY_PERCENT
        {{STATUS_COLOR}}  red | yellow | green (one value; it drives the gauge colour, the lights and the status text)
@@ -92,7 +92,7 @@ html[lang="ru"] .l-ru,html[lang="de"] .l-de,html[lang="uk"] .l-uk{display:inline
 </style>
 </head>
 <body>
-<div class="ver-badge" data-app-version style="width:max-content">v1.28.3</div>
+<div class="ver-badge" data-app-version style="width:max-content">v1.29.0</div>
 <header><strong>HomenS.AI JobPilot</strong><span><a href="{{STATISTICS_HREF}}"><span class="l-en">Open statistics</span><span class="l-ru">Открыть статистику</span><span class="l-de">Statistik öffnen</span><span class="l-uk">Відкрити статистику</span></a> · <a href="{{OVERVIEW_HREF}}"><span class="l-en">Project guide</span><span class="l-ru">Руководство</span><span class="l-de">Anleitung</span><span class="l-uk">Посібник</span></a></span></header>
 <main>
 

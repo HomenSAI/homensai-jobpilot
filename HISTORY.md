@@ -2,6 +2,7 @@
 
 Short summary of every release in plain words. Technical details are in CHANGELOG.md. One line per release: `- version | date | text`.
 
+- 1.29.0 | 23 December 2026 | Clearer rules in nine places, and templates in German and Russian too.
 - 1.28.3 | 23 December 2026 | You choose the AI service yourself; the prompt pages now name Claude Code too.
 - 1.28.2 | 23 December 2026 | The Gmail weekday instructions are now in all four languages, plus small fixes.
 - 1.28.1 | 20 December 2026 | The version stays visible at the bottom left on every page.

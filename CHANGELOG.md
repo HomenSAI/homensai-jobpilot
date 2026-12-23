@@ -6,6 +6,18 @@ The project version is in the file [VERSION](VERSION). The project is an AI-agen
 
 Rules: `MAJOR.MINOR.PATCH`. MAJOR changes when data formats or rules change so that old data no longer fits. MINOR is a new feature or a new part of the documentation. PATCH is a fix or a wording change without new capabilities. Every change to `main` adds a line here; the number is raised when a release is made. Each release gets a git tag `vX.Y.Z`. **Language rule (from 1.22.0, for all HomenS.AI repositories):** every entry is written in English first, and the same text in Russian directly below it (`**English.**` block, then `**Русский.**` block, each with its own bullet list). The GitHub release notes are taken from this section, so every release reads English first, Russian below. The same bilingual entry appears in `CHANGELOG.md` and `docs/ru/CHANGELOG.md`. Entries before 1.22.0 are kept as they were written.
 
+## 1.29.0 — 23 December 2026
+
+**English.**
+
+- Nine gaps found by a trial run of the prompts are closed: a draft e-mail file without a connected mailbox, the first line of `Status.txt`, random Gmail times against the saved fixed times, what the package checksum covers, statistics that looked outdated at once, the daily archive file list and the restore folder, the statistics link on the readiness page, stale drafts, partial matches and check-only requests.
+- Neutral resume, cover letter and report templates are now also available in German and Russian.
+
+**Русский.**
+
+- Закрыты девять пробелов, найденных пробным прогоном промптов: черновик письма без подключённой почты, первая строка `Status.txt`, случайное время Gmail при сохранённом постоянном, что входит в контрольную сумму пакета, статистика, сразу выглядевшая устаревшей, список файлов ежедневного архива и папка восстановления, ссылка на статистику на странице готовности, устаревшие черновики, частичное соответствие и проверка «только посмотреть».
+- Нейтральные шаблоны резюме, сопроводительного письма и отчёта теперь есть также на немецком и русском.
+
 ## 1.28.3 — 23 December 2026
 
 **English.**

@@ -92,7 +92,7 @@ Rules for the agent:
 
 ### 4a. Commands the agent may use
 
-Only commands the system already has, typed inline; no script is saved, and Python is the tester's audit tool only. Besides the table: listing and creating folders, read-only `cmp` or `diff` (for example to check that a story was saved word for word), and the agent's own temporary files. JSON and text files (Status.txt, Company.md, run notes, EMAIL_TO_SEND.txt) are written with the file tool, never with shell redirection, heredocs, `sed` or similar; a journal line only by rule 8. Exceptions: creating `writer.lock`, copying into `outbox/`, the document tool, and the one-time legacy-journal split (DATA_CONTRACT.md §3d), which copies bytes by line ranges and is read back by checksum.
+Only commands the system already has, typed inline; no script is saved, and Python is the tester's audit tool only. Besides the table: listing and creating folders, read-only `cmp` or `diff` (for example to check that a story was saved word for word), and the agent's own temporary files. JSON and text files (Status.txt, Company.md, run notes, EMAIL_TO_SEND.txt) are written with the file tool, never with shell redirection, heredocs, `sed` or similar; a journal line only by rule 8. Exceptions: creating `writer.lock`, copying into `outbox/`, the document tool, and the one-time legacy-journal split (DATA_CONTRACT.md §3d), which copies bytes by line ranges and is read back by checksum. The one other exception: the archive file list `checksums.sha256` is written by the system checksum command redirected to that file (DATA_CONTRACT.md §11.3).
 
 | Need | Linux / macOS | Windows PowerShell |
 |---|---|---|

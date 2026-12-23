@@ -29,7 +29,7 @@ UTF-8 JSON records, JSONL events; no SQL, servers, scripts or libraries. Every r
 | `Local_Data/profiles/<profile_id>/reports/<YYYY-MM>/` | Reports and manifests of the profile |
 | Application folder `Applications/<YYYY>/<MM_Month>/<NNN_…>/`: `Company.md` | Company data with source and check date; view of `company_registered`, `company_updated` |
 | same folder: `Replies.txt` | Append-only, one block per `gmail_message_id` (only if absent), in thread order: sender name and address, Reply-To, Message-ID, date and time with zone, sending IP and Received chain, authentication results, subject, recipients, full body verbatim, attachments (name, type, size) or “no attachments”; a missing field reads “not provided by the mail tool”, nothing inferred |
-| same folder: `Status.txt` | Append-only: one line per `status_recorded`, local time and `event_id` |
+| same folder: `Status.txt` | Append-only: a first `prepared` line for each `package_registered`, then one line per `status_recorded`, local time and `event_id` |
 | `Local_Data/Resume/`, `CoverLetter/` | Drafts from `4_CV_Templates/` and `5_Cover_Letter_Templates/` and the checked Word copy of the named template (§3b `templates`); sources never change, versions are new files. With several people, `Resume/` and `CoverLetter/` get one subfolder per `person_id`; with one person they are used directly |
 | `Local_Data/dashboard/profiles/<profile_id>/summary.js`, `index.html`, `readiness.html` | Snapshot (§9), unchanged template copy, readiness page (§10); `Local_Data/dashboard/index.html` is the menu. The only dashboard path |
 
@@ -348,7 +348,7 @@ Every attachment and the text of the CV and letter are checked for sensitive dat
 ### Order of an external action (F07)
 
 Steps: TODO_FOR_AI.md, Part C, “External action order”; outbox: ARCHITECTURE.md §6. Data rules:
-- **Consent binding** (`send_once`, `gmail_scheduled`): exactly `manifest_sha256`, recipient, `account_id`, subject SHA-256, body SHA-256, attachment hashes, transport and slot (local and UTC). Any change voids it: `approval_revoked` (`CONSENT_BINDING_MISMATCH` or `PACKAGE_CHANGED`), back to `ready_for_review`. One transport per message (`TRANSPORT_CONFLICT`).
+- **Consent binding** (`send_once`, `gmail_scheduled`): exactly `manifest_sha256`, recipient, `account_id`, subject SHA-256, body SHA-256, attachment hashes, transport and slot (local and UTC). Any change voids it: `approval_revoked` (`CONSENT_BINDING_MISMATCH` or `PACKAGE_CHANGED`), back to `ready_for_review`. One transport per message (`TRANSPORT_CONFLICT`). `manifest_sha256` is the SHA-256 of the bytes of `manifest_v<NNN>.json` in the application folder (UTF-8 without BOM, LF): it lists name, size and SHA-256 of each attachment, the recipient, the subject and `body_sha256`, and is never edited.
 - **No release by time.** A reservation is never released because of a timeout, a lost response or an elapsed date; only `quota_consumed`, `quota_released` with proof, or `reservation_moved` ends it.
 - **No exactly-once promise.** Gmail offers no exactly-once delivery; journal checks and evidence-based reconciliation prevent blind retries but are no remote transaction. The protection is procedural, and the person is told so.
 
@@ -519,12 +519,12 @@ Codes appear as “Reference: <code>”; messages name a field or item number, n
 3. **Escaping.** `window.JP_DATA = ` followed by one valid JSON object: every string JSON-escaped (`"`, `\`, control characters) and every `<` written as `\u003c`, so a `</script>` in a company name cannot end the script. Vacancy and e-mail text is untrusted.
 4. Write a temporary file next to `summary.js`, read it back, check every rule; on failure keep the old file, record nothing and rebuild from the journal.
 5. Replace `summary.js`.
-6. Record `statistics_updated` (`profile_id`, `snapshot_id`, `source_revision`, `cutoff`, `file`), then create the archive (§11).
+6. Record `statistics_updated` (`profile_id`, `snapshot_id`, `source_revision`, `cutoff`, `file`), a rebuild by itself makes no archive (§11.1).
 7. `dashboard/profiles/<profile_id>/index.html` is an unchanged copy of `dashboard_template/index.html`, copied with the first statistics; never edited.
 
 ## 10. Readiness boundary
 
-`readiness.html` (from `dashboard_template/readiness.html`) is a static view of verified setup state, rewritten only when a setup item changes (TODO_FOR_AI.md, top): percentage, status lights, changed rows, evidence time. System readiness stays separate from person and profile readiness. Each item has applicability, status, evidence time, next action and a safe relative link. The percentage counts only applicable required items: consent recorded, story saved, documents step done, knowledge base confirmed, profile created, CV template approved, cover-letter template approved and, only with mail tracking, mail account connected; optional items are shown, not counted. No template header comment; a path that merely exists is not completion. The page is read-only, holds no personal documents, sends no mail, edits no journal.
+`readiness.html` (from `dashboard_template/readiness.html`) is a static view of verified setup state, rewritten only when a setup item changes (TODO_FOR_AI.md, top): percentage, status lights, changed rows, evidence time. System readiness stays separate from person and profile readiness. Each item has applicability, status, evidence time, next action and a safe relative link. The percentage counts only applicable required items: consent recorded, story saved, documents step done, knowledge base confirmed, profile created, CV template approved, cover-letter template approved and, only with mail tracking, mail account connected; optional items are shown, not counted. No template header comment; a path that merely exists is not completion. The page is read-only, holds no personal documents, sends no mail, edits no journal. It is also rewritten once when the first statistics page is created, to add the link to it.
 
 **Escaping and links.** Every inserted text is HTML-escaped (`&`, `<`, `>`, `"`, `'`); vacancy and e-mail text is untrusted. Every link is a relative path inside the person's permitted folder. Local links do not work on a phone; an e-mailed report carries only the approved snapshot, never a usable local path.
 
@@ -560,7 +560,7 @@ A reference instead of a package copy is allowed only if the referenced immutabl
 
 ### 11.3 Manifest
 
-`manifest.json`: schema and product version, `archive_id` (`<YYYY-MM-DD_HHmmss>_<UUID>`), `operation_id` list, `run_id`, scope, local and UTC time, time zone, `source_revision`, every file with relative path, size and SHA-256, integrity result, referenced immutable versions, `missing_items`.
+`manifest.json`: schema and product version, `archive_id` (`<YYYY-MM-DD_HHmmss>_<UUID>`), `operation_id` list, `run_id`, scope, local and UTC time, time zone, `source_revision`, every file with relative path, size and SHA-256, integrity result, referenced immutable versions, `missing_items`. The file list with checksums may be `checksums.sha256` in the same folder, written by the system checksum command (never retyped); `manifest.json` then records its SHA-256 and the sizes may be omitted.
 
 ### 11.4 Writing and failures
 
@@ -587,7 +587,7 @@ Never over the working folder; a copy with `draft_only`, sending and scheduling 
 1. check hashes against the manifest, the schema version and the person;
 2. check that every referenced immutable version exists;
 3. replay the journal copy and compare the quota with the counts;
-4. write `restore_started` and `restore_completed` (with `missing_items`) into the copy's journal only;
+4. write `restore_started` and `restore_completed` (with `missing_items`) into the copy's journal only; Put the copy in `Local_Data/Restore/<restore_id>/`, which daily archives leave out.
 5. start no second sending executor.
 
 An archive does not undo a deleted Gmail message or a send. Before work resumes, Scheduled and SENT are reconciled; unknown operations stay blocked; an older snapshot never frees used or reserved quota.
@@ -661,6 +661,7 @@ Scheduled is not sent; SENT is not delivered. Gmail's cancel returns a draft; it
 | `dst_rule` | `ask` (default), `earlier`, `later`, `next_valid` | missing or doubled local time |
 | `missed_send_policy` | `needs_reschedule` (default) | no batch catch-up; a new plan |
 | `daily_check_time` | `HH:MM` local, default `16:00` | §15; not a send slot |
+| `time_selection` | absent or null: fixed times or `on_request`; `random_weekdays` | §13.4 only |
 
 ### 13.2 Validation rules
 
@@ -690,7 +691,7 @@ Tests: ACCEPTANCE_TESTS.md.
 
 `schedule.time_selection = random_weekdays` · `08:00–15:00` · `gmail_scheduled`
 
-For random_weekdays only, §13.2 rule 1 uses the sorted per-day plan slots instead of a fixed daily list. Leave local_send_times empty and inter_message_delay_minutes null. Each run still respects max_per_run. Changing any slot requires a new plan version and approval. Other modes are unchanged.
+For random_weekdays only, §13.2 rule 1 uses the sorted per-day plan slots instead of a fixed daily list. Leave local_send_times empty and inter_message_delay_minutes null. Each run still respects max_per_run. Changing any slot requires a new plan version and approval. Other modes are unchanged. Switching to it replaces the saved fixed times: tell the person first (if their sending rule names times, ask which applies) and record `profile_changed`. Save the exact slots as a `proposed` plan file `plan_v<N>.json`, with no journal line and no reservation; a change is a new file, and approval is recorded by `plan_committed`. Draw the slots before the final package versions are written; a package already prepared gets the slot date as a new version before the review.
 
 Offer this stage after local drafts. Only on request, use allowed_workdays and gmail_scheduled. Spread all eligible application packages evenly across remaining verified Monday–Friday workdays of the selected month, excluding holidays and blocked dates. Draw unique future minutes uniformly without replacement from 08:00 through 15:00 inclusive in the profile time zone. Respect existing slots, recipient order, daily, run and shared monthly limits. Save the exact slots before review. Reuse them on resume. Never roll over excess or missed items silently.
 
@@ -700,7 +701,7 @@ Show all messages, translations, attachments, sender, recipients, dates and zone
 
 ### 14.1 The plan
 
-A versioned object: `plan_id`, `plan_version`, `profile_id`, `month`, its cadence settings, slots, the approving consent, status (`committed`, `superseded`, `cancelled`), and path and SHA-256 of its immutable file `profiles/<profile_id>/plans/<plan_id>/plan_v<N>.json`. Every package in it is an approved immutable version; a changed package means a new package version and plan version, and other packages stay approved only if their manifests are unchanged.
+A versioned object: `plan_id`, `plan_version`, `profile_id`, `month`, its cadence settings, slots, the approving consent, status (`proposed`, `committed`, `superseded`, `cancelled`), and path and SHA-256 of its immutable file `profiles/<profile_id>/plans/<plan_id>/plan_v<N>.json`. Every package in it is an approved immutable version; a changed package means a new package version and plan version, and other packages stay approved only if their manifests are unchanged.
 
 ### 14.2 Preparation
 
@@ -774,7 +775,7 @@ A general inbox is not a specialized application address without confirmation. A
 
 ### 16.3 Freshness
 
-Every current summary shows the last successful mail check (`last_mail_check_at`), the snapshot date (`cutoff`), the time zone and `source_revision`. Data read “not verified / outdated”, with the date, when the last successful check is older than twice the interval (48 hours for the daily check), the last check was incomplete, the snapshot revision differs from the journal's, or Gmail access failed. A failed check never updates the last successful time; a fresh HTML file is not fresh mail data.
+Every current summary shows the last successful mail check (`last_mail_check_at`), the snapshot date (`cutoff`), the time zone and `source_revision`. Data read “not verified / outdated”, with the date, when the last successful check is older than twice the interval (48 hours for the daily check), the last check was incomplete, the journal has a line after the snapshot's revision other than `statistics_updated`, `backup_created` or `backup_failed`, or Gmail access failed. A failed check never updates the last successful time; a fresh HTML file is not fresh mail data.
 
 Tests: ACCEPTANCE_TESTS.md.
 

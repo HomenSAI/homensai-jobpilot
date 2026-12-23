@@ -31,7 +31,7 @@ UTF-8-JSON-Datensätze, JSONL-Ereignisse; kein SQL, keine Server, Skripte oder B
 | `Local_Data/profiles/<profile_id>/reports/<YYYY-MM>/` | Berichte und Manifeste des Profils |
 | Bewerbungsordner `Applications/<YYYY>/<MM_Month>/<NNN_…>/`: `Company.md` | Firmendaten mit Quelle und Prüfdatum; Ansicht von `company_registered`, `company_updated` |
 | derselbe Ordner: `Replies.txt` | Nur Anhängen, ein Block je `gmail_message_id` (nur wenn noch nicht vorhanden), in der Reihenfolge des Threads: Name und Adresse des Absenders, Reply-To, Message-ID, Datum und Uhrzeit mit Zone, sendende IP und Received-Kette, Authentifizierungsergebnisse, Betreff, Empfänger, vollständiger Text wörtlich, Anlagen (Name, Typ, Größe) oder „keine Anlagen“; ein fehlendes Feld lautet „vom Mail-Werkzeug nicht geliefert“, nichts wird erschlossen |
-| derselbe Ordner: `Status.txt` | Nur Anhängen: eine Zeile je `status_recorded`, Ortszeit und `event_id` |
+| derselbe Ordner: `Status.txt` | Nur Anhängen: eine erste Zeile `prepared` je `package_registered`, dann eine Zeile je `status_recorded`, Ortszeit und `event_id` |
 | `Local_Data/Resume/`, `CoverLetter/` | Entwürfe aus `4_CV_Templates/` und `5_Cover_Letter_Templates/` und die geprüfte Word-Kopie der benannten Vorlage (§3b `templates`); Quellen ändern sich nie, Versionen sind neue Dateien. Bei mehreren Personen erhalten `Resume/` und `CoverLetter/` je einen Unterordner pro `person_id`; bei einer Person werden sie direkt verwendet |
 | `Local_Data/dashboard/profiles/<profile_id>/summary.js`, `index.html`, `readiness.html` | Snapshot (§9), unveränderte Kopie der Vorlage, Bereitschaftsseite (§10); `Local_Data/dashboard/index.html` ist das Menü. Der einzige Dashboard-Pfad |
 
@@ -350,7 +350,7 @@ Jede Anlage und der Text von Lebenslauf und Anschreiben werden auf sensible Date
 ### Reihenfolge einer externen Aktion (F07)
 
 Schritte: TODO_FOR_AI.md, Teil C, „Reihenfolge externer Aktionen“; Outbox: ARCHITECTURE.md §6. Datenregeln:
-- **Bindung der Einwilligung** (`send_once`, `gmail_scheduled`): genau `manifest_sha256`, Empfänger, `account_id`, SHA-256 des Betreffs, SHA-256 des Textes, Hashes der Anlagen, Transportweg und Slot (lokal und UTC). Jede Änderung macht sie ungültig: `approval_revoked` (`CONSENT_BINDING_MISMATCH` oder `PACKAGE_CHANGED`), zurück zu `ready_for_review`. Ein Transportweg je Nachricht (`TRANSPORT_CONFLICT`).
+- **Bindung der Einwilligung** (`send_once`, `gmail_scheduled`): genau `manifest_sha256`, Empfänger, `account_id`, SHA-256 des Betreffs, SHA-256 des Textes, Hashes der Anlagen, Transportweg und Slot (lokal und UTC). Jede Änderung macht sie ungültig: `approval_revoked` (`CONSENT_BINDING_MISMATCH` oder `PACKAGE_CHANGED`), zurück zu `ready_for_review`. Ein Transportweg je Nachricht (`TRANSPORT_CONFLICT`). `manifest_sha256` ist der SHA-256 der Bytes der Datei `manifest_v<NNN>.json` im Bewerbungsordner (UTF-8 ohne BOM, LF): Sie nennt Name, Größe und SHA-256 jeder Anlage, den Empfänger, den Betreff und `body_sha256` und wird nie bearbeitet.
 - **Keine Freigabe durch Zeitablauf.** Eine Reservierung wird nie wegen einer Zeitüberschreitung, einer verlorenen Antwort oder eines verstrichenen Datums freigegeben; nur `quota_consumed`, `quota_released` mit Nachweis oder `reservation_moved` beendet sie.
 - **Kein Versprechen „genau einmal“.** Gmail bietet keine Zustellung genau einmal; Journalprüfungen und nachweisbasierter Abgleich verhindern blinde Wiederholungen, sind aber keine entfernte Transaktion. Der Schutz ist ein Verfahren, und die Person wird darüber informiert.
 
@@ -521,12 +521,12 @@ Codes erscheinen als „Reference: <code>“; Meldungen nennen ein Feld oder ein
 3. **Maskierung.** `window.JP_DATA = ` gefolgt von einem gültigen JSON-Objekt: jede Zeichenkette JSON-maskiert (`"`, `\`, Steuerzeichen) und jedes `<` als `\u003c` geschrieben, sodass ein `</script>` in einem Firmennamen das Skript nicht beenden kann. Stellen- und E-Mail-Text ist nicht vertrauenswürdig.
 4. Eine temporäre Datei neben `summary.js` schreiben, zurücklesen, jede Regel prüfen; bei einem Fehler die alte Datei behalten, nichts erfassen und aus dem Journal neu aufbauen.
 5. `summary.js` ersetzen.
-6. `statistics_updated` erfassen (`profile_id`, `snapshot_id`, `source_revision`, `cutoff`, `file`), dann das Archiv erstellen (§11).
+6. `statistics_updated` erfassen (`profile_id`, `snapshot_id`, `source_revision`, `cutoff`, `file`), ein Neuaufbau allein erzeugt kein Archiv (§11.1).
 7. `dashboard/profiles/<profile_id>/index.html` ist eine unveränderte Kopie von `dashboard_template/index.html`, kopiert mit der ersten Statistik; nie bearbeitet.
 
 ## 10. Grenze der Bereitschaftsseite
 
-`readiness.html` (aus `dashboard_template/readiness.html`) ist eine statische Ansicht des geprüften Einrichtungsstands, die nur neu geschrieben wird, wenn sich ein Einrichtungspunkt ändert (TODO_FOR_AI.md, Anfang): Prozentsatz, Statusleuchten, geänderte Zeilen, Zeitpunkt des Nachweises. Die Bereitschaft des Systems bleibt getrennt von der Bereitschaft der Person und des Profils. Jeder Punkt hat Anwendbarkeit, Status, Zeitpunkt des Nachweises, nächste Aktion und einen sicheren relativen Link. Der Prozentsatz zählt nur anwendbare Pflichtpunkte: Einwilligung erfasst, Geschichte gespeichert, Unterlagenschritt erledigt, Wissensbasis bestätigt, Profil erstellt, Lebenslaufvorlage freigegeben, Anschreibenvorlage freigegeben und, nur mit Mail-Verfolgung, Mail-Konto verbunden; optionale Punkte werden gezeigt, nicht gezählt. Kein Kopfkommentar der Vorlage; ein Pfad, der bloß existiert, ist keine Erledigung. Die Seite ist schreibgeschützt, enthält keine persönlichen Dokumente, sendet keine Mail und bearbeitet kein Journal.
+`readiness.html` (aus `dashboard_template/readiness.html`) ist eine statische Ansicht des geprüften Einrichtungsstands, die nur neu geschrieben wird, wenn sich ein Einrichtungspunkt ändert (TODO_FOR_AI.md, Anfang): Prozentsatz, Statusleuchten, geänderte Zeilen, Zeitpunkt des Nachweises. Die Bereitschaft des Systems bleibt getrennt von der Bereitschaft der Person und des Profils. Jeder Punkt hat Anwendbarkeit, Status, Zeitpunkt des Nachweises, nächste Aktion und einen sicheren relativen Link. Der Prozentsatz zählt nur anwendbare Pflichtpunkte: Einwilligung erfasst, Geschichte gespeichert, Unterlagenschritt erledigt, Wissensbasis bestätigt, Profil erstellt, Lebenslaufvorlage freigegeben, Anschreibenvorlage freigegeben und, nur mit Mail-Verfolgung, Mail-Konto verbunden; optionale Punkte werden gezeigt, nicht gezählt. Kein Kopfkommentar der Vorlage; ein Pfad, der bloß existiert, ist keine Erledigung. Die Seite ist schreibgeschützt, enthält keine persönlichen Dokumente, sendet keine Mail und bearbeitet kein Journal. Sie wird außerdem einmal neu geschrieben, wenn die erste Statistikseite entsteht, um den Link darauf zu ergänzen.
 
 **Maskierung und Links.** Jeder eingefügte Text wird HTML-maskiert (`&`, `<`, `>`, `"`, `'`); Stellen- und E-Mail-Text ist nicht vertrauenswürdig. Jeder Link ist ein relativer Pfad innerhalb des erlaubten Ordners der Person. Lokale Links funktionieren nicht auf einem Telefon; ein per E-Mail gesendeter Bericht enthält nur den freigegebenen Snapshot, nie einen nutzbaren lokalen Pfad.
 
@@ -562,7 +562,7 @@ Ein Verweis statt einer Paketkopie ist nur erlaubt, wenn die referenzierte unver
 
 ### 11.3 Manifest
 
-`manifest.json`: Schema- und Produktversion, `archive_id` (`<YYYY-MM-DD_HHmmss>_<UUID>`), Liste der `operation_id`, `run_id`, Umfang, Ortszeit und UTC-Zeit, Zeitzone, `source_revision`, jede Datei mit relativem Pfad, Größe und SHA-256, Integritätsergebnis, referenzierte unveränderliche Versionen, `missing_items`.
+`manifest.json`: Schema- und Produktversion, `archive_id` (`<YYYY-MM-DD_HHmmss>_<UUID>`), Liste der `operation_id`, `run_id`, Umfang, Ortszeit und UTC-Zeit, Zeitzone, `source_revision`, jede Datei mit relativem Pfad, Größe und SHA-256, Integritätsergebnis, referenzierte unveränderliche Versionen, `missing_items`. Die Dateiliste mit Prüfsummen darf als `checksums.sha256` im selben Ordner liegen, geschrieben vom Prüfsummenbefehl des Systems (nie abgetippt); `manifest.json` hält dann deren SHA-256 fest, Größen dürfen entfallen.
 
 ### 11.4 Schreiben und Fehler
 
@@ -589,7 +589,7 @@ Nie über den Arbeitsordner; eine Kopie mit `draft_only`, Versand und Planung ab
 1. Hashes gegen das Manifest, die Schemaversion und die Person prüfen;
 2. prüfen, dass jede referenzierte unveränderliche Version existiert;
 3. die Journalkopie wiedergeben (Replay) und das Kontingent mit den Zählungen vergleichen;
-4. `restore_started` und `restore_completed` (mit `missing_items`) nur in das Journal der Kopie schreiben;
+4. `restore_started` und `restore_completed` (mit `missing_items`) nur in das Journal der Kopie schreiben; Die Kopie liegt in `Local_Data/Restore/<restore_id>/`; die täglichen Archive lassen diesen Ordner aus.
 5. keinen zweiten Versand-Ausführenden starten.
 
 Ein Archiv macht weder eine gelöschte Gmail-Nachricht noch einen Versand rückgängig. Bevor die Arbeit weitergeht, werden Scheduled und SENT abgeglichen; unbekannte Operationen bleiben gesperrt; ein älterer Snapshot gibt nie verbrauchtes oder reserviertes Kontingent frei.
@@ -663,6 +663,7 @@ Geplant ist nicht gesendet; SENT ist nicht zugestellt. Gmails Stornieren gibt ei
 | `dst_rule` | `ask` (Standard), `earlier`, `later`, `next_valid` | fehlende oder doppelte Ortszeit |
 | `missed_send_policy` | `needs_reschedule` (Standard) | kein Nachholen im Stapel; ein neuer Plan |
 | `daily_check_time` | lokale `HH:MM`, Standard `16:00` | §15; kein Versandslot |
+| `time_selection` | fehlt oder null: feste Zeiten oder `on_request`; `random_weekdays` | nur §13.4 |
 
 ### 13.2 Prüfregeln
 
@@ -692,7 +693,7 @@ Tests: ACCEPTANCE_TESTS.md.
 
 `schedule.time_selection = random_weekdays` · `08:00–15:00` · `gmail_scheduled`
 
-Nur für random_weekdays gilt in §13.2 Regel 1 die sortierte Tagesliste im Plan statt fester Uhrzeiten. local_send_times bleibt leer, inter_message_delay_minutes ist null. max_per_run beachten. Änderungen erfordern eine neue Planversion und Freigabe. Andere Modi bleiben unverändert.
+Nur für random_weekdays gilt in §13.2 Regel 1 die sortierte Tagesliste im Plan statt fester Uhrzeiten. local_send_times bleibt leer, inter_message_delay_minutes ist null. max_per_run beachten. Änderungen erfordern eine neue Planversion und Freigabe. Andere Modi bleiben unverändert. Der Wechsel ersetzt die gespeicherten festen Zeiten: Sagen Sie das der Person vorher (nennt ihre Versandregel Uhrzeiten, fragen Sie, was gilt) und erfassen Sie `profile_changed`. Die genauen Slots werden als Plandatei `plan_v<N>.json` mit Status `proposed` gespeichert, ohne Journalzeile und ohne Reservierung; eine Änderung ist eine neue Datei, die Freigabe hält `plan_committed` fest. Ziehen Sie die Slots vor den endgültigen Paketversionen; ein schon vorbereitetes Paket erhält das Slot-Datum vor der Prüfung als neue Version.
 
 Nach den Entwürfen auf Wunsch allowed_workdays und gmail_scheduled anbieten. Alle geeigneten Bewerbungen gleichmäßig auf die verbleibenden geprüften Werktage des Monats von Montag bis Freitag verteilen. Feiertage und gesperrte Tage auslassen. Pro Tag zufällige freie Minuten zwischen 08:00 und 15:00 einschließlich in der Profilzeitzone gleichverteilt ohne Wiederholung ziehen. Nur zukünftige Zeiten nutzen. Empfängerfolge sowie Grenzen pro Lauf, Tag und Person im Monat beachten. Zeiten vor der Prüfung speichern, bei Fortsetzung beibehalten. Keine stillen Verschiebungen.
 
@@ -702,7 +703,7 @@ Alle Nachrichten, Übersetzungen, Anlagen, Absender, Empfänger, Zeiten und Zeit
 
 ### 14.1 Der Plan
 
-Ein versioniertes Objekt: `plan_id`, `plan_version`, `profile_id`, `month`, seine Takteinstellungen, Slots, die freigebende Einwilligung, Status (`committed`, `superseded`, `cancelled`) sowie Pfad und SHA-256 seiner unveränderlichen Datei `profiles/<profile_id>/plans/<plan_id>/plan_v<N>.json`. Jedes Paket darin ist eine freigegebene unveränderliche Version; ein geändertes Paket bedeutet eine neue Paketversion und Planversion, und andere Pakete bleiben nur freigegeben, wenn ihre Manifeste unverändert sind.
+Ein versioniertes Objekt: `plan_id`, `plan_version`, `profile_id`, `month`, seine Takteinstellungen, Slots, die freigebende Einwilligung, Status (`proposed`, `committed`, `superseded`, `cancelled`) sowie Pfad und SHA-256 seiner unveränderlichen Datei `profiles/<profile_id>/plans/<plan_id>/plan_v<N>.json`. Jedes Paket darin ist eine freigegebene unveränderliche Version; ein geändertes Paket bedeutet eine neue Paketversion und Planversion, und andere Pakete bleiben nur freigegeben, wenn ihre Manifeste unverändert sind.
 
 ### 14.2 Vorbereitung
 
@@ -776,7 +777,7 @@ Ein allgemeines Postfach ist ohne Bestätigung keine spezielle Bewerbungsadresse
 
 ### 16.3 Aktualität
 
-Jede aktuelle Zusammenfassung zeigt die letzte erfolgreiche Mail-Prüfung (`last_mail_check_at`), das Datum des Snapshots (`cutoff`), die Zeitzone und `source_revision`. Daten gelten als „nicht geprüft / veraltet“, mit Datum, wenn die letzte erfolgreiche Prüfung älter als das Doppelte des Intervalls ist (48 Stunden bei der täglichen Prüfung), die letzte Prüfung unvollständig war, die Revision des Snapshots von der des Journals abweicht oder der Gmail-Zugriff fehlschlug. Eine fehlgeschlagene Prüfung aktualisiert nie die Zeit der letzten erfolgreichen; eine frische HTML-Datei sind keine frischen Mail-Daten.
+Jede aktuelle Zusammenfassung zeigt die letzte erfolgreiche Mail-Prüfung (`last_mail_check_at`), das Datum des Snapshots (`cutoff`), die Zeitzone und `source_revision`. Daten gelten als „nicht geprüft / veraltet“, mit Datum, wenn die letzte erfolgreiche Prüfung älter als das Doppelte des Intervalls ist (48 Stunden bei der täglichen Prüfung), die letzte Prüfung unvollständig war, das Journal nach der Revision des Snapshots eine andere Zeile als `statistics_updated`, `backup_created` oder `backup_failed` enthält oder der Gmail-Zugriff fehlschlug. Eine fehlgeschlagene Prüfung aktualisiert nie die Zeit der letzten erfolgreichen; eine frische HTML-Datei sind keine frischen Mail-Daten.
 
 Tests: ACCEPTANCE_TESTS.md.
 

@@ -104,7 +104,7 @@ Jede Fähigkeit trägt eine von drei Kennzeichnungen: **verified in tests** [in 
 - Der Freigabe-Workflow und das Datenschutzgate (`.github/workflows/privacy-gate.yml`) laufen auf GitHub; die manuelle Freigabe-Checkliste bleibt bestehen.
 - Das gemeinsame Kontingent von 44 Bewerbungen pro Person und Monat, Freigaben, Gmail-Vorgänge, Terminplanung, Archive und Berichtszustellung sind Verfahren, keine harten Sperren oder garantierten Hintergrunddienste.
 - Der tägliche Bericht per Gmail (R08), die Angaben zu Preisen und Tarifen (geprüft am 8. Oktober 2026 auf der offiziellen Preisseite; seitdem nicht erneut geprüft) und die zweiseitige Dokumentenprüfung (R19) brauchen einen aufgezeichneten Lauf, bevor sie als geprüft gelten können.
-- Neutrale Vorlagen für Lebenslauf, Anschreiben und Bericht gibt es nur auf Englisch und Ukrainisch; Deutsch und Russisch fehlen.
+- Neutrale Vorlagen für Lebenslauf, Anschreiben und Bericht gibt es auf Englisch, Russisch, Deutsch und Ukrainisch; die deutschen und russischen (1.29.0) wurden nur als PDF aus LibreOffice angesehen, nicht in Word.
 
 Die Dateien `.gitignore`, die Beispiel-Einstellungen und die Statistikvorlage können lokal angesehen werden, belegen aber nicht, dass der Agenten-Ablauf funktioniert. Agentenszenarien gelten nicht als PASS ohne ein aufgezeichnetes manuelles Prüfergebnis und einen Nachweis.
 

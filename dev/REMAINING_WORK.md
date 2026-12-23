@@ -31,7 +31,7 @@ The statistics page still shows its own diagnostic codes (`FIELD-…`, `QUOTA-�
 
 ## Found by the dry runs, not yet fixed
 
-12. **German and Russian templates.** The neutral CV, cover-letter and report templates exist only in English and Ukrainian (`examples/templates/`).
+12. **German and Russian templates.** Added in 1.29.0; still to be checked in Word and by native speakers.
 13. **Empty lock file.** Done in 1.22.0: the lock is created with its content in one command, and an empty or unreadable lock follows the stale-lock procedure (ARCHITECTURE.md §4b).
 14. **Flexible hours.** `employment_type` has no place for “part-time or flexible”; decide on a field or a free note.
 15. **Repeat the dry run** with Codex and with the user's own Claude Code, and with real people.

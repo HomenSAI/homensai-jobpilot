@@ -102,7 +102,7 @@ Each capability is marked with one of three labels: **verified in tests** (a rec
 - The release workflow and the privacy gate (`.github/workflows/privacy-gate.yml`) run on GitHub; the manual release checklist stays.
 - The shared 44-per-person monthly quota, approvals, Gmail operations, scheduling, archives and report delivery are procedures, not hard locks or guaranteed background services.
 - The daily report by Gmail (R08), the price and plan statements (checked on 8 October 2026 from the official pricing page; not re-verified since), and the two-way document review (R19) need a recorded run before they can be called tested.
-- Neutral CV, cover-letter and report templates exist only in English and Ukrainian; German and Russian are missing.
+- Neutral CV, cover-letter and report templates exist in English, Russian, German and Ukrainian; the German and Russian ones (1.29.0) were viewed only as LibreOffice PDFs, not in Word.
 
 The `.gitignore`, example settings and statistics template can be inspected locally, but they do not prove the agent workflow works. Agent scenarios are not marked PASS without a recorded manual check and evidence.
 

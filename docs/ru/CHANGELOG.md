@@ -6,6 +6,18 @@
 
 Правила: `MAJOR.MINOR.PATCH`. MAJOR меняется, когда формат данных или правила изменились так, что старые данные не подходят. MINOR — новая функция или новая часть документации. PATCH — исправление или правка формулировок без новых возможностей. Каждое изменение в `main` добавляет строку сюда; номер повышается при выпуске. Каждый выпуск получает git-тег `vX.Y.Z`. **Правило языков (с версии 1.22.0, для всех репозиториев HomenS.AI):** каждая запись пишется сначала по-английски, а прямо под ней — тот же текст по-русски (блок `**English.**`, затем блок `**Русский.**`, у каждого свой список). Описание релиза на GitHub берётся из этого раздела, поэтому каждый релиз читается сначала по-английски, ниже по-русски. Одна и та же двуязычная запись есть в `CHANGELOG.md` и `docs/ru/CHANGELOG.md`. Записи до 1.22.0 остаются как были.
 
+## 1.29.0 — 23 December 2026
+
+**English.**
+
+- Nine gaps found by a trial run of the prompts are closed: a draft e-mail file without a connected mailbox, the first line of `Status.txt`, random Gmail times against the saved fixed times, what the package checksum covers, statistics that looked outdated at once, the daily archive file list and the restore folder, the statistics link on the readiness page, stale drafts, partial matches and check-only requests.
+- Neutral resume, cover letter and report templates are now also available in German and Russian.
+
+**Русский.**
+
+- Закрыты девять пробелов, найденных пробным прогоном промптов: черновик письма без подключённой почты, первая строка `Status.txt`, случайное время Gmail при сохранённом постоянном, что входит в контрольную сумму пакета, статистика, сразу выглядевшая устаревшей, список файлов ежедневного архива и папка восстановления, ссылка на статистику на странице готовности, устаревшие черновики, частичное соответствие и проверка «только посмотреть».
+- Нейтральные шаблоны резюме, сопроводительного письма и отчёта теперь есть также на немецком и русском.
+
 ## 1.28.3 — 23 December 2026
 
 **English.**

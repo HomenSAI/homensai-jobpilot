@@ -2,6 +2,7 @@
 
 Kurze Zusammenfassung jeder Veröffentlichung in einfachen Worten. Technische Einzelheiten stehen in CHANGELOG.md. Eine Zeile pro Veröffentlichung: `- Version | Datum | Text`.
 
+- 1.29.0 | 23. Dezember 2026 | Klarere Regeln an neun Stellen, und Vorlagen auch auf Deutsch und Russisch.
 - 1.28.3 | 23. Dezember 2026 | Den KI-Dienst wählen Sie selbst; die Prompt-Seiten nennen jetzt auch Claude Code.
 - 1.28.2 | 23. Dezember 2026 | Die Anleitung zur Gmail-Planung an Werktagen gibt es jetzt in allen vier Sprachen; kleine Korrekturen.
 - 1.28.1 | 20. Dezember 2026 | Die Versionsnummer bleibt auf allen Seiten unten links sichtbar.

@@ -2,33 +2,20 @@
 
 > **Developer notes, not for users and not for the agent that runs a job search** (see `dev/README.md`).
 
-## START HERE — status on 23 December 2026, version 1.28.3
+## START HERE — status on 23 December 2026, version 1.29.0
 
-Work was stopped at the owner's request. Reply to the owner in Russian. The older sections below (version 1.19.2 and earlier) are history; check them before relying on them.
+Reply to the owner in Russian. The older sections below are history.
 
 ### Done
-- 1.28.2: Gmail weekday guide in all four languages, release file allowlist, sample consent ids, `actions/checkout@v5`.
-- 1.28.3: the person chooses the AI service (NanoGPT optional); prompt pages name Claude Code next to Codex; a reminder without an incoming message is sent by the person.
-- Offline checks `dev/offline-audit.py`, `offline-flow.py`, `offline-projection.py` passed. `dev/offline-browser.cjs` (with `JP_BROWSER=chrome`) failed once, cause not examined, then passed.
-- Trial run of the 24 Russian prompts on a fictional person: `dev/TRIAL_RUN_2026-12-23.md`. 10 work, 9 partly, 0 fail, 5 not testable (no data given). One Sonnet sub-agent in a sandbox, not the Claude Code CLI and not Codex; no web, no mail.
+- 1.28.2 and 1.28.3: see `CHANGELOG.md`.
+- 1.29.0: the nine defects found by the trial run (`dev/TRIAL_RUN_2026-12-23.md`) were fixed in the rules in all four languages; German and Russian neutral templates added.
 
-### Not done — start here, in this order
-Fix the defects found by the trial run (all four languages, then a release). None is fixed yet. "Checked" = the cited lines were looked at again; the others are the agent's claim, verify first.
-1. `EMAIL_TO_SEND.txt` needs an account and a slot but bans placeholders: add a rule for a draft without mail; say which file is current after a new version.
-2. `Status.txt`: a new package needs a "prepared" line (`TODO_FOR_AI.md`), but `DATA_CONTRACT.md` line 32 allows lines only for `status_recorded` (checked).
-3. §13.4 random times conflict with the fixed times saved at setup; random dates force new package versions; an uncommitted plan has no file or event.
-4. `manifest_sha256`: define which bytes are hashed.
-5. No German or Russian neutral templates; the source lies outside `Local_Data` while template paths must stay inside it.
-6. Statistics: recording `statistics_updated` makes the snapshot outdated at once; archive rule after statistics unclear (`DATA_CONTRACT.md` §9.6 and §11).
-7. Daily archive manifest has to be retyped by the model; no folder is defined for a restore copy.
-8. Readiness page never gets a statistics link later; its template mentions "agent notes" that do not exist (checked, `dashboard_template/readiness.html` line 6).
-9. Smaller: no rule for marking a draft stale; "partial match" undefined in Part D §3; unclear whether a check-only request records `send_blocked`.
-
-Also open:
-- Run the prompts in the real Claude Code and in Codex (the CLI in the cloud container was not signed in), and in the English, German and Ukrainian versions.
+### Not done
+- The fixes of 1.29.0 were not run again with an agent; run the 24 prompts once more.
+- Run in the real Claude Code and in Codex, and in the English, German and Ukrainian prompt versions.
 - Installation guide exists only for Codex.
 - Statistics page error codes are not yet from HomenSAI/ERROR-DATABASE (see `REMAINING_WORK.md`).
-- Never tested: real Gmail, Word, real users.
+- Never tested: real Gmail, Word, real users; no native-speaker review.
 
 ## Older notes (history)
 

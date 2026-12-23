@@ -112,7 +112,7 @@ Two mistakes were made by the testers themselves (a directory listing of the who
 
 ### Still open (see `dev/REMAINING_WORK.md`)
 
-- Neutral CV, letter and report templates exist only in English and Ukrainian; German and Russian are missing.
+- Neutral CV, letter and report templates existed only in English and Ukrainian at the time of this run (German and Russian were added in 1.29.0).
 - A lock file that is empty because its owner stopped between creating and writing it.
 - A field for “flexible hours” in the search settings.
 - The dry run must be repeated with the real agents (Codex and Claude Code) and real people.
