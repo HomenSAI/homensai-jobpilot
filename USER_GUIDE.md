@@ -366,6 +366,12 @@ If neither approved connector nor Browser can complete an action, use the manual
 
 **You should see:** the Gmail address you intended in the profile menu. The agent starts in read-only/draft mode until you separately approve a specific package and schedule.
 
+### Prepared messages → Gmail “Scheduled”
+
+When your applications are prepared, open the [prompts](prompts.html#gmail) and choose “Prepared messages → Gmail”. The agent proposes a calendar. Check the messages and the times. Until you approve the whole table, the messages stay local drafts.
+
+After your approval the agent puts the applications into the queue in advance. Sending days are working days from Monday to Friday. The time is drawn at random from 08:00 to 15:00 in your time zone. [Gmail may send a message a few minutes later](https://support.google.com/mail/answer/9214606?hl=en). If the agent cannot upload attachments, it shows which messages you have to schedule by hand.
+
 ### Example email text for the Gmail window (R14)
 
 > **Example, not a ready letter to send.** You change it to suit yourself; the agent then adapts the approved structure to the specific vacancy.

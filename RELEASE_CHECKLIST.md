@@ -13,8 +13,8 @@ Run these checks on synthetic test data and on a candidate release archive. Do n
 
 The public release may contain only the files below. Any other file stops the release until it is removed or the list is changed in a reviewed commit.
 
-- Root documents: `README.md`, `USER_GUIDE.md`, `OPERATING_REQUIREMENTS.md`, `AGENTS.md`, `CLAUDE.md`, `TODO_FOR_AI.md`, `AI_BUILD_SPEC.md`, `ARCHITECTURE.md`, `DATA_CONTRACT.md`, `ACCEPTANCE_TESTS.md`, `REVIEW.md`, `RELEASE_CHECKLIST.md`, `CHANGELOG.md`, `VERSION`, `LICENSE`, `LICENSE-DOCS`, `NOTICE`, `PROJECT_OVERVIEW.html`, `overview_*.html`, `.gitignore`.
-- Folders: `docs/` (the Russian, German and Ukrainian editions), `dashboard_template/` (clean templates and the sample `summary.js`), `examples/` (neutral examples only), `assets/` (shared styles, scripts and IBM Plex fonts), `.github/workflows/`.
+- Root documents: `README.md`, `USER_GUIDE.md`, `OPERATING_REQUIREMENTS.md`, `AGENTS.md`, `CLAUDE.md`, `TODO_FOR_AI.md`, `AI_BUILD_SPEC.md`, `ARCHITECTURE.md`, `DATA_CONTRACT.md`, `ACCEPTANCE_TESTS.md`, `REVIEW.md`, `RELEASE_CHECKLIST.md`, `CHANGELOG.md`, `VERSION`, `LICENSE`, `LICENSE-DOCS`, `NOTICE`, `PROJECT_OVERVIEW.html`, `overview_*.html`, `.gitignore`, `HISTORY.md`, `index.html`, `prompts.html`, `.nojekyll`.
+- Folders: `docs/` (the Russian, German and Ukrainian editions), `dashboard_template/` (clean templates and the sample `summary.js`), `examples/` (neutral examples only), `assets/` (shared styles, scripts and IBM Plex fonts), `.github/workflows/`, `dev/` (developer notes and offline checks).
 - Under `Local_Data/`: only the empty intake folders and their `README.md` files, and `Story_Questions.md`, as `.gitignore` allows. No other file and no data subfolder.
 
 ## 2. Archive and Git index check

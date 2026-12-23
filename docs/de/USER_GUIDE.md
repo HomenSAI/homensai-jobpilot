@@ -369,6 +369,12 @@ Wenn weder freigegebener Connector noch Browser eine Aktion ausführen kann, nut
 
 **Sie sollten sehen:** die Gmail-Adresse, die Sie im Profil vorgesehen haben. Der Agent beginnt im Nur-Lese- bzw. Entwurfsmodus, bis Sie ein bestimmtes Paket und einen Zeitplan gesondert freigeben.
 
+### Vorbereitete Nachrichten → Gmail „Geplant“
+
+Wenn die Bewerbungen vorbereitet sind, öffnen Sie die [Prompts](prompts.html#gmail) und wählen Sie „Vorbereitete Nachrichten → Gmail“. Der Agent schlägt einen Kalender vor. Prüfen Sie die Nachrichten und die Zeiten. Solange Sie nicht die ganze Tabelle bestätigt haben, bleiben die Nachrichten lokale Entwürfe.
+
+Nach Ihrer Bestätigung stellt der Agent die Bewerbungen im Voraus in die Warteschlange. Versandtage sind Arbeitstage von Montag bis Freitag. Die Uhrzeit wird zufällig zwischen 08:00 und 15:00 Uhr in Ihrer Zeitzone gewählt. [Gmail kann eine Nachricht einige Minuten später senden](https://support.google.com/mail/answer/9214606?hl=de). Kann der Agent keine Anhänge hochladen, zeigt er, welche Nachrichten Sie selbst einplanen müssen.
+
 ### Beispiel-E-Mail-Text für das Gmail-Fenster (R14)
 
 > **Beispiel, kein fertiges Schreiben zum Versand.** Sie ändern es nach Ihren Wünschen; der Agent passt die genehmigte Struktur dann an die konkrete Stelle an.

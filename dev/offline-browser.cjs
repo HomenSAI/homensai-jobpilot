@@ -10,7 +10,7 @@ const {pathToFileURL}=require('node:url'), assert=require('node:assert/strict');
   return;
  }
  assert(['guide','languages','statistics','versions'].includes(suite));
- const b=await chromium.launch({channel:'msedge',headless:true,args:['--disable-background-networking']});
+ const b=await chromium.launch({channel:process.env.JP_BROWSER||'msedge',headless:true,args:['--disable-background-networking']});
  const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'jp-test-'));
  try{
  const c=await b.newContext({offline:true,serviceWorkers:'block'}),p=await c.newPage();

@@ -87,6 +87,8 @@ All four language editions (English at the root; Russian, German and Ukrainian i
 
 © 2026 Serhii Khomenko / HomenS.AI · [homensai.com](https://homensai.com/) · [GitHub](https://github.com/HomenSAI) · [LinkedIn](https://www.linkedin.com/in/serhii-khomenko-homensai/) · [ORCID](https://orcid.org/0009-0009-5371-9717) · [DOI](https://doi.org/10.5281/zenodo.23160031) · info@homensai.com · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
+> **Scope: development of this repository only.** The sections below are for people and AI sessions that change the package. An agent running a person’s job search ignores them: it sends nothing about the person to NanoGPT or any other extra service, and `dev/` scripts are not part of its work.
+
 <!-- HSAI-AI-CONTEXT-CACHING-POLICY:BEGIN -->
 ## Mandatory AI preflight and token-cost optimization (owner instruction, 2026-11-12, updated with measurements)
 

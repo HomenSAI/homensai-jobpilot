@@ -6,6 +6,24 @@
 
 Правила: `MAJOR.MINOR.PATCH`. MAJOR меняется, когда формат данных или правила изменились так, что старые данные не подходят. MINOR — новая функция или новая часть документации. PATCH — исправление или правка формулировок без новых возможностей. Каждое изменение в `main` добавляет строку сюда; номер повышается при выпуске. Каждый выпуск получает git-тег `vX.Y.Z`. **Правило языков (с версии 1.22.0, для всех репозиториев HomenS.AI):** каждая запись пишется сначала по-английски, а прямо под ней — тот же текст по-русски (блок `**English.**`, затем блок `**Русский.**`, у каждого свой список). Описание релиза на GitHub берётся из этого раздела, поэтому каждый релиз читается сначала по-английски, ниже по-русски. Одна и та же двуязычная запись есть в `CHANGELOG.md` и `docs/ru/CHANGELOG.md`. Записи до 1.22.0 остаются как были.
 
+## 1.28.2 — 23 December 2026
+
+**English.**
+
+- Gmail scheduling on weekdays was described only in the Russian guide; the English, German and Ukrainian guides and installation pages now have it too.
+- The release checklist allowlist now covers the published `index.html`, `prompts.html`, `HISTORY.md`, `.nojekyll` and `dev/`; before, its own rule would have stopped every release.
+- Instructions for developing the repository are now marked as such, so that a job-search agent does not send anything to an extra service.
+- The sample journal now follows the data contract: each consent id equals its event id, and the approvals point to a recorded sending consent.
+- GitHub automation uses `actions/checkout@v5`; the offline browser check can run with Chrome (`JP_BROWSER=chrome`).
+
+**Русский.**
+
+- Планирование писем Gmail по будням было описано только в русском руководстве; теперь оно есть и в английских, немецких и украинских руководствах и страницах установки.
+- Список разрешённых файлов в чек-листе выпуска теперь включает публикуемые `index.html`, `prompts.html`, `HISTORY.md`, `.nojekyll` и `dev/`; раньше по его же правилу любой выпуск пришлось бы остановить.
+- Инструкции по разработке репозитория помечены как таковые, чтобы агент, ведущий поиск работы, ничего не отправлял в посторонний сервис.
+- Пример журнала приведён в соответствие с контрактом данных: идентификатор согласия равен идентификатору события, а утверждения ссылаются на записанное согласие на отправку.
+- Автоматизация GitHub использует `actions/checkout@v5`; автономную проверку страниц можно запускать в Chrome (`JP_BROWSER=chrome`).
+
 ## 1.28.1 — 20 December 2026
 
 **English.**

@@ -25,6 +25,10 @@ These cannot be done by simulation. Until they are done, the matching rows of `A
 10. **Release / personal-data gate.** Done as `.github/workflows/privacy-gate.yml`, tested locally and running on GitHub (first runs passed, for example https://github.com/HomenSAI/homensai-jobpilot/actions/runs/38063183306). Adjust the allowed lists if it ever reports a false positive.
 11. **Claude Code setup.** A complete, verified setup of Claude Code for this folder (permissions limited to the project folder).
 
+## Error codes from the shared database (owner rule of 15.11.2026)
+
+The statistics page still shows its own diagnostic codes (`FIELD-…`, `QUOTA-…`, `APP#…`, `RESP#…`, `FILE-…`). The rule in `AGENTS.md` asks for `JP` codes from HomenSAI/ERROR-DATABASE. The database has no area for the statistics page yet: add the area and texts there (branch `jp/statistics`, merged by the database coordinator), then vendor `errors.JP.json`, `errors.COMMON.json`, `errors.manifest.json`, `errors.lock` here and show the letter code, the numeric code and the link.
+
 ## Found by the dry runs, not yet fixed
 
 12. **German and Russian templates.** The neutral CV, cover-letter and report templates exist only in English and Ukrainian (`examples/templates/`).

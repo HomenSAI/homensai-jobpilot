@@ -15,8 +15,8 @@
 
 Публічний випуск може містити лише файли нижче. Будь-який інший файл зупиняє випуск, доки його не буде видалено або доки список не буде змінено в перевіреному коміті.
 
-- Кореневі документи: `README.md`, `USER_GUIDE.md`, `OPERATING_REQUIREMENTS.md`, `AGENTS.md`, `CLAUDE.md`, `TODO_FOR_AI.md`, `AI_BUILD_SPEC.md`, `ARCHITECTURE.md`, `DATA_CONTRACT.md`, `ACCEPTANCE_TESTS.md`, `REVIEW.md`, `RELEASE_CHECKLIST.md`, `CHANGELOG.md`, `VERSION`, `LICENSE`, `LICENSE-DOCS`, `NOTICE`, `PROJECT_OVERVIEW.html`, `overview_*.html`, `.gitignore`.
-- Папки: `docs/` (російська, німецька та українська редакції), `dashboard_template/` (чисті шаблони і зразковий `summary.js`), `examples/` (лише нейтральні приклади), `assets/` (спільні стилі, скрипти і шрифти IBM Plex), `.github/workflows/`.
+- Кореневі документи: `README.md`, `USER_GUIDE.md`, `OPERATING_REQUIREMENTS.md`, `AGENTS.md`, `CLAUDE.md`, `TODO_FOR_AI.md`, `AI_BUILD_SPEC.md`, `ARCHITECTURE.md`, `DATA_CONTRACT.md`, `ACCEPTANCE_TESTS.md`, `REVIEW.md`, `RELEASE_CHECKLIST.md`, `CHANGELOG.md`, `VERSION`, `LICENSE`, `LICENSE-DOCS`, `NOTICE`, `PROJECT_OVERVIEW.html`, `overview_*.html`, `.gitignore`, `HISTORY.md`, `index.html`, `prompts.html`, `.nojekyll`.
+- Папки: `docs/` (російська, німецька та українська редакції), `dashboard_template/` (чисті шаблони і зразковий `summary.js`), `examples/` (лише нейтральні приклади), `assets/` (спільні стилі, скрипти і шрифти IBM Plex), `.github/workflows/`, `dev/` (нотатки розробника та автономні перевірки).
 - Під `Local_Data/`: лише порожні папки для прийому і їхні файли `README.md`, а також `Story_Questions.md`, як дозволяє `.gitignore`. Жодного іншого файлу і жодної підпапки з даними.
 
 ## 2. Перевірка архіву та індексу Git

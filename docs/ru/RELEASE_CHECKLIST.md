@@ -13,8 +13,8 @@
 
 Публичный выпуск может содержать только файлы ниже. Любой другой файл останавливает выпуск, пока он не удалён или список не изменён в проверенном commit.
 
-- Корневые документы: `README.md`, `USER_GUIDE.md`, `OPERATING_REQUIREMENTS.md`, `AGENTS.md`, `CLAUDE.md`, `TODO_FOR_AI.md`, `AI_BUILD_SPEC.md`, `ARCHITECTURE.md`, `DATA_CONTRACT.md`, `ACCEPTANCE_TESTS.md`, `REVIEW.md`, `RELEASE_CHECKLIST.md`, `CHANGELOG.md`, `VERSION`, `LICENSE`, `LICENSE-DOCS`, `NOTICE`, `PROJECT_OVERVIEW.html`, `overview_*.html`, `.gitignore`.
-- Папки: `docs/` (русская, немецкая и украинская редакции), `dashboard_template/` (чистые шаблоны и пример `summary.js`), `examples/` (только нейтральные примеры), `assets/` (общие стили, скрипты и шрифты IBM Plex), `.github/workflows/`.
+- Корневые документы: `README.md`, `USER_GUIDE.md`, `OPERATING_REQUIREMENTS.md`, `AGENTS.md`, `CLAUDE.md`, `TODO_FOR_AI.md`, `AI_BUILD_SPEC.md`, `ARCHITECTURE.md`, `DATA_CONTRACT.md`, `ACCEPTANCE_TESTS.md`, `REVIEW.md`, `RELEASE_CHECKLIST.md`, `CHANGELOG.md`, `VERSION`, `LICENSE`, `LICENSE-DOCS`, `NOTICE`, `PROJECT_OVERVIEW.html`, `overview_*.html`, `.gitignore`, `HISTORY.md`, `index.html`, `prompts.html`, `.nojekyll`.
+- Папки: `docs/` (русская, немецкая и украинская редакции), `dashboard_template/` (чистые шаблоны и пример `summary.js`), `examples/` (только нейтральные примеры), `assets/` (общие стили, скрипты и шрифты IBM Plex), `.github/workflows/`, `dev/` (заметки разработчика и автономные проверки).
 - Внутри `Local_Data/`: только пустые папки для материалов и их файлы `README.md`, а также `Story_Questions.md`, как разрешает `.gitignore`. Никаких других файлов и подпапок с данными.
 
 ## 2. Проверка архива и индекса Git
