@@ -6,6 +6,20 @@ The project version is in the file [VERSION](VERSION). The project is an AI-agen
 
 Rules: `MAJOR.MINOR.PATCH`. MAJOR changes when data formats or rules change so that old data no longer fits. MINOR is a new feature or a new part of the documentation. PATCH is a fix or a wording change without new capabilities. Every change to `main` adds a line here; the number is raised when a release is made. Each release gets a git tag `vX.Y.Z`. **Language rule (from 1.22.0, for all HomenS.AI repositories):** every entry is written in English first, and the same text in Russian directly below it (`**English.**` block, then `**Русский.**` block, each with its own bullet list). The GitHub release notes are taken from this section, so every release reads English first, Russian below. The same bilingual entry appears in `CHANGELOG.md` and `docs/ru/CHANGELOG.md`. Entries before 1.22.0 are kept as they were written.
 
+## 1.28.3 — 23 December 2026
+
+**English.**
+
+- The person chooses the AI service (Codex, Claude Code, NanoGPT or another); the note added in 1.28.2 no longer reads as a ban, and NanoGPT is optional.
+- The prompt pages name Claude Code next to Codex for the first start.
+- The follow-up procedure now says who sends a reminder when the employer has not written.
+
+**Русский.**
+
+- Сервис ИИ выбирает сам пользователь (Codex, Claude Code, NanoGPT или другой); пометка из 1.28.2 больше не читается как запрет, NanoGPT — по желанию.
+- На страницах промптов для первого запуска рядом с Codex назван Claude Code.
+- В порядке напоминаний теперь сказано, кто отправляет напоминание, если работодатель ничего не писал.
+
 ## 1.28.2 — 23 December 2026
 
 **English.**

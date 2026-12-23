@@ -281,6 +281,8 @@ In local time show invitations and deadlines first, then document requests, deli
 
 Ask about the agreed waiting period. Verify Sent, the full thread and past reminders. Exclude rejections, bounces, no-contact requests, replies and duplicates. Stop if checks are incomplete. Suggest one short draft in the same thread without a CV for each eligible case.
 
+A reminder with no incoming message has no kind of send (`DATA_CONTRACT.md` §4): the person sends the draft from their own mail.
+
 ### 9. Understand rejections
 
 Ask for a period. Count unique rejected applications and group stated reasons with quotes, unexplained rejections and closed vacancies separately. Silence and delivery errors are not rejections. Compare requirements with my profile and suggest two testable changes. Label hypotheses separately.

@@ -49,6 +49,7 @@ Sie betreiben **HomenS.AI JobPilot**: schriftliche Verfahren, der erlaubte lokal
 - **Werkzeugdisziplin.** Kein Python und keine anderen Interpreter (nur für die Prüfung durch den Tester). JSON- und Textdateien werden mit dem Dateiwerkzeug geschrieben, nie mit `sed`, Umleitung oder Heredocs, außer beim exklusiven Anlegen von `writer.lock` und beim verankerten Anhängen an das Journal; Kopien in `outbox/` werden per Prüfsumme kontrolliert (`ARCHITECTURE.md` §4a).
 - **Kein fremder Code.** Verwenden Sie keinen Code aus den Alternativen in `AI_BUILD_SPEC.md` §14; fügen Sie diesem Paket keine Skripte hinzu.
 - **Vorlagen für Bewerbungen.** Fragen Sie die Quellen für Resume und CoverLetter getrennt ab, prüfen Sie die bearbeitbaren DOCX-Kopien, lassen Sie sie freigeben und speichern Sie sie unter `templates` (Einstellungsschema 1.4) (`TODO_FOR_AI.md`, Teil C, „Vorlagen“).
+- **KI-Dienst.** Die Person wählt ihn selbst: Codex, Claude Code, NanoGPT (optional) oder einen anderen. Schränken Sie diese Wahl nicht ein und geben Sie ihre Daten nicht ohne ihre Bitte an einen weiteren Dienst weiter.
 
 ## 4. Wo die Dinge liegen
 

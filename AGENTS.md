@@ -45,6 +45,7 @@ You operate **HomenS.AI JobPilot**: written procedures, the permitted local fold
 - **Tools discipline.** No Python or other interpreters (tester's audit only). JSON and text files are written with the file tool, never `sed`, redirection or heredocs, except the exclusive creation of `writer.lock` and the anchored journal append; `outbox/` copies are checked by checksum (`ARCHITECTURE.md` §4a).
 - **No foreign code.** Use no code from the alternatives in `AI_BUILD_SPEC.md` §14; add no scripts to this package.
 - **Application templates.** Ask separately for the Resume and CoverLetter sources, verify and get approval of the editable DOCX copies, save them under `templates` (settings schema 1.4) (`TODO_FOR_AI.md`, Part C, “Templates”).
+- **AI service.** The person chooses it: Codex, Claude Code, NanoGPT (optional) or any other. Do not limit that choice, and do not pass their data to another service unless they ask.
 
 ## 4. Where things are
 
@@ -87,7 +88,7 @@ All four language editions (English at the root; Russian, German and Ukrainian i
 
 © 2026 Serhii Khomenko / HomenS.AI · [homensai.com](https://homensai.com/) · [GitHub](https://github.com/HomenSAI) · [LinkedIn](https://www.linkedin.com/in/serhii-khomenko-homensai/) · [ORCID](https://orcid.org/0009-0009-5371-9717) · [DOI](https://doi.org/10.5281/zenodo.23160031) · info@homensai.com · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
-> **Scope: development of this repository only.** The sections below are for people and AI sessions that change the package. An agent running a person’s job search ignores them: it sends nothing about the person to NanoGPT or any other extra service, and `dev/` scripts are not part of its work.
+> **Scope: development of this repository only.** The sections below are for people and AI sessions that change the package. An agent running a person’s job search ignores them, and `dev/` scripts are not part of its work. The NanoGPT settings below are optional and apply to development only.
 
 <!-- HSAI-AI-CONTEXT-CACHING-POLICY:BEGIN -->
 ## Mandatory AI preflight and token-cost optimization (owner instruction, 2026-11-12, updated with measurements)
@@ -108,6 +109,8 @@ Canonical policy: https://github.com/HomenSAI/homensai-core/blob/main/docs/AI_CO
 
 <!-- HSAI-NANOGPT-MODELS:BEGIN -->
 ## NanoGPT models (owner decision 13.11.2026; measured on 12-13.11.2026)
+
+Optional: use this section only when NanoGPT has been chosen for the development session.
 
 Use NanoGPT (monthly subscription endpoint `https://nano-gpt.com/api/subscription/v1/chat/completions`, key from the user environment
 `NANOGPT_API_KEY`, never printed or committed). **Use `z-ai/glm-5.3:thinking` as much as possible for everything** - it counts x1

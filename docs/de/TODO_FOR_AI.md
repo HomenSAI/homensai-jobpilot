@@ -285,6 +285,8 @@ Zeige in Ortszeit zuerst Einladungen und Fristen, danach Dokumentenanfragen, Zus
 
 Kläre die vereinbarte Wartezeit. Prüfe Versand, gesamten Verlauf und frühere Nachfragen. Schließe Absagen, Unzustellbarkeit, Kontaktverbote, beantwortete Fälle und Dubletten aus. Bei unvollständiger Prüfung stoppen. Je geeignetem Fall einen kurzen Entwurf im selben Verlauf ohne Lebenslauf vorschlagen.
 
+Für eine Nachfrage ohne eingegangene Nachricht gibt es keine Versandart (`DATA_CONTRACT.md` §4): Die Person sendet den Entwurf selbst aus ihrem Postfach.
+
 ### 9. Absagen verstehen
 
 Frage nach dem Zeitraum. Zähle abgelehnte Bewerbungen einmal. Trenne genannte Gründe mit Zitaten, unbegründete Absagen und geschlossene Stellen. Schweigen und Zustellfehler sind keine Absagen. Vergleiche Anforderungen mit meinem Profil. Schlage zwei überprüfbare Verbesserungen vor. Kennzeichne Vermutungen.
